@@ -7,12 +7,12 @@ const posterFonts = [
   { family: 'IBM Plex Sans', file: 'ibm-plex-sans.woff2', style: 'normal', weight: '400 700' },
 ] as const
 const posterPalettes = {
-  dark: { accent: '#83eaff', bg: '#10233f', glow: '#244a7c', ink: '#f5fbfc', copy: '#d9e9f6', shadow: .54 },
-  light: { accent: '#075672', bg: '#f5faff', glow: '#dcecf9', ink: '#102a45', copy: '#294961', shadow: .22 },
+  dark: { accent: '#9aebfc', top: '#102744', mid: '#1d426c', transition: '#31547a', base: '#527295', ink: '#f5fbfc', copy: '#e0edf7', shadow: .56 },
+  light: { accent: '#a5edfb', top: '#10345b', mid: '#1f4e7a', transition: '#6690b7', base: '#e7f2fa', ink: '#f5fbfc', copy: '#e0edf7', shadow: .34 },
 } as const
 const editions = [
-  { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.bg },
-  { id: 'dark', label: 'Fundo escuro', filename: 'escuro', swatch: posterPalettes.dark.bg },
+  { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.base },
+  { id: 'dark', label: 'Fundo escuro', filename: 'escuro', swatch: posterPalettes.dark.top },
 ] as const
 type Edition = (typeof editions)[number]
 
@@ -37,7 +37,7 @@ const screenWidth = 420
 const screenHeight = screenWidth * 2712 / 1220
 const phoneWidth = screenWidth + 24
 const phoneHeight = screenHeight + 24
-const phonePose = 'matrix(.91 -.14 .045 .91 555 415)'
+const phonePose = 'matrix(.87 .025 -.27 .70 631 555)'
 const indexLabel = (index: number) => String(index + 1).padStart(2, '0')
 const control = 'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-4 text-sm font-extrabold transition-colors'
 
@@ -74,11 +74,11 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow, ink, copy, shadow } = posterPalettes[edition]
+  const { accent, top, mid, transition, base, ink, copy, shadow } = posterPalettes[edition]
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
-      <linearGradient id={id('bg')} x1="0%" y1="15%" x2="100%" y2="85%">
-        <stop stopColor={bg}/><stop offset="1" stopColor={glow}/>
+      <linearGradient id={id('bg')} x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop stopColor={top}/><stop offset=".43" stopColor={mid}/><stop offset=".72" stopColor={transition}/><stop offset="1" stopColor={base}/>
       </linearGradient>
       <linearGradient id={id('edge')} x1="0%" y1="0%" x2="100%" y2="100%"><stop stopColor="#b9d1e0"/><stop offset=".48" stopColor="#526d83"/><stop offset="1" stopColor="#283b50"/></linearGradient>
       <linearGradient id={id('rail')} x1="0%" y1="0%" x2="0%" y2="100%"><stop stopColor="#557488"/><stop offset=".20" stopColor="#a5bbcb"/><stop offset=".51" stopColor="#516e87"/><stop offset="1" stopColor="#1e2d40"/></linearGradient>
@@ -86,17 +86,16 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
       <filter id={id('shadow')} x="-35%" y="-20%" width="170%" height="145%"><feDropShadow dx="0" dy="22" stdDeviation="25" floodColor="#061424" floodOpacity={shadow}/></filter>
     </defs>
     <rect width={width} height={height} fill={url('bg')}/>
-    <path d="M74 87h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
-    <text x="126" y="95" fontSize="23" fontWeight="600" letterSpacing="3.1" fill={accent}>{post.label}</text>
+    <path d="M103 113h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
+    <text x="154" y="121" fontSize="23" fontWeight="600" letterSpacing="3.1" fill={accent}>{post.label}</text>
     {post.title.map((line, lineIndex) => {
       const emphasis = lineIndex === post.title.length - 1
-      return <text key={line} x="68" y={211 + lineIndex * 102} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 99 : 92} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -3.4 : -4.2} fill={emphasis ? accent : ink}>{line}</text>
+      return <text key={line} x="98" y={240 + lineIndex * 96} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 96 : 90} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -3.4 : -4.2} fill={emphasis ? accent : ink}>{line}</text>
     })}
-    <text x="74" y="439" fontSize="34" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="74" dy="46">{post.lines[1]}</tspan></text>
-    <g transform="translate(74 594)">
-      <path d="M0 0h382" stroke={accent} strokeOpacity=".42" strokeWidth="2"/>
-      <svg x="0" y="25" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-      <text x="50" y="52" fill={ink} fontSize="29" fontWeight="500">{post.feature}</text>
+    <text x="103" y="420" fontSize="34" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="103" dy="46">{post.lines[1]}</tspan></text>
+    <g transform="translate(103 517)">
+      <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
+      <text x="42" y="23" fill={ink} fontSize="28" fontWeight="500">{post.feature}</text>
     </g>
     <g transform={phonePose}>
       <rect x="24" y="10" width={phoneWidth} height={phoneHeight} rx="41" fill={url('rail')} stroke="#324c64" strokeWidth="3" filter={url('shadow')}/>
