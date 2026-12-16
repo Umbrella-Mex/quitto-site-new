@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 const base = import.meta.env.BASE_URL
 const play = 'https://play.google.com/store/apps/details?id=com.quitto.pay'
-const policy = 'https://quittopay.com.br/privacy-policy.html'
-const terms = 'https://quittopay.com.br/terms.html'
+const policy = `${base}privacy-policy.html`
+const terms = `${base}terms.html`
 const instagram = 'https://www.instagram.com/quittopay'
 const wrap = 'mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-12'
 const glyph = {
