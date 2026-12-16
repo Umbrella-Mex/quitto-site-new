@@ -6,7 +6,12 @@ const posterFonts = [
   { family: 'Fraunces', file: 'fraunces-italic.woff2', style: 'italic', weight: '500 700' },
   { family: 'IBM Plex Sans', file: 'ibm-plex-sans.woff2', style: 'normal', weight: '400 700' },
 ] as const
-const posterPalette = { accent: '#6de5ff', bg: '#132743', glow: '#305c95' } as const
+const posterPalettes = {
+  dark: { accent: '#6de5ff', bg: '#132743', glow: '#305c95', ink: '#f5fbfc', copy: '#e6f5f4', footer: '#ffffff', ornament: '#6de5ff', shadow: .66 },
+  light: { accent: '#075b77', bg: '#f3f8fc', glow: '#cee7f8', ink: '#112943', copy: '#294863', footer: '#112943', ornament: '#5186ad', shadow: .28 },
+} as const
+
+const analysisPost = { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus', 'gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], feature: 'Análise por categoria', icon: 'chart' } as const
 
 const posts = [
   { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], feature: 'Resumo do mês', icon: 'grid' },
@@ -16,8 +21,9 @@ const posts = [
   { id: 'faturas', name: 'Faturas', label: 'FATURAS DO CARTÃO', title: ['Entenda', 'melhor', 'sua fatura.'], lines: ['Veja quanto cada categoria', 'representa no total do cartão.'], feature: 'Fatura por categoria', icon: 'wallet' },
   { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], feature: 'Comandos em português', icon: 'mic' },
   { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua', 'meta ganhar', 'forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], feature: 'Progresso das metas', icon: 'check' },
-  { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus', 'gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], feature: 'Análise por categoria', icon: 'chart' },
+  analysisPost,
   { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
+  { ...analysisPost, id: 'analises-claro', name: 'Análises · Fundo claro', screen: analysisPost.id, palette: 'light' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -64,7 +70,8 @@ function Poster({ post }: { post: Post }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow } = posterPalette
+  const { accent, bg, glow, ink, copy, footer, ornament, shadow } = posterPalettes['palette' in post ? post.palette : 'dark']
+  const screen = 'screen' in post ? post.screen : post.id
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
       <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
@@ -74,31 +81,31 @@ function Poster({ post }: { post: Post }) {
         <stop stopColor={bg} stopOpacity="0"/><stop offset=".83" stopColor={bg}/>
       </linearGradient>
       <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor={accent} stopOpacity=".7"/><stop offset=".48" stopColor="#2b4855"/><stop offset="1" stopColor="#0d1c25"/></linearGradient>
-      <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={accent} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
+      <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={ornament} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
       <clipPath id={id('canvas')}><rect width={width} height={height}/></clipPath>
       <clipPath id={id('screen')}><rect x="12" y="12" width={screenWidth} height={screenHeight} rx="32"/></clipPath>
-      <filter id={id('shadow')} x="-30%" y="-20%" width="160%" height="145%"><feDropShadow dx="0" dy="20" stdDeviation="22" floodColor="#02080e" floodOpacity=".66"/></filter>
+      <filter id={id('shadow')} x="-30%" y="-20%" width="160%" height="145%"><feDropShadow dx="0" dy="20" stdDeviation="22" floodColor="#02080e" floodOpacity={shadow}/></filter>
     </defs>
     <rect width={width} height={height} fill={url('bg')}/>
     <g clipPath={url('canvas')}>
       <rect y="560" width={width} height="730" fill={url('grid')}/>
-      {[330, 390, 450, 510].map(radius => <circle key={radius} cx="806" cy="920" r={radius} fill="none" stroke={accent} strokeWidth="2" strokeOpacity=".21"/>)}
-      <path d="M0 1020l245-180 230 65 256-238 349-105" stroke={accent} strokeOpacity=".52" strokeWidth="3" fill="none"/>
+      {[330, 390, 450, 510].map(radius => <circle key={radius} cx="806" cy="920" r={radius} fill="none" stroke={ornament} strokeWidth="2" strokeOpacity=".21"/>)}
+      <path d="M0 1020l245-180 230 65 256-238 349-105" stroke={ornament} strokeOpacity=".52" strokeWidth="3" fill="none"/>
       <rect y="1080" width={width} height="270" fill={url('fade')}/>
     </g>
     <circle cx="76" cy="309" r="7" fill={accent}/>
     <text x="96" y="317" fontSize="23" fontWeight="600" letterSpacing="3.6" fill={accent}>{post.label}</text>
     {post.title.map((line, lineIndex) => {
       const emphasis = lineIndex === post.title.length - 1
-      return <text key={line} x="64" y={419 + lineIndex * 85} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 78 : 72} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2 : -2.7} fill={emphasis ? accent : '#f5fbfc'}>{line}</text>
+      return <text key={line} x="64" y={419 + lineIndex * 85} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 78 : 72} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2 : -2.7} fill={emphasis ? accent : ink}>{line}</text>
     })}
-    <text x="68" y="668" fontSize="32" fontWeight="400" fill="#e6f5f4">{post.lines[0]}<tspan x="68" dy="43">{post.lines[1]}</tspan></text>
+    <text x="68" y="668" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="68" dy="43">{post.lines[1]}</tspan></text>
     <g transform={`translate(555 218) rotate(-3 ${phoneWidth / 2} ${phoneHeight / 2})`}>
       <rect width={phoneWidth} height={phoneHeight} rx="43" fill="#07121e" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
       <g clipPath={url('screen')}>
         <rect x="12" y="12" width={screenWidth} height={screenHeight} fill="#192f3e"/>
         <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
-        <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
+        <image href={`${asset(`${screen}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
       </g>
     </g>
     <g transform="translate(68 807)">
@@ -109,7 +116,7 @@ function Poster({ post }: { post: Post }) {
     </g>
     <path d="M70 1209h940" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
     <svg x="69" y="1242" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg>
-    <text x="125" y="1272" fontSize="31" fontWeight="600" fill="white">Baixe na Play Store</text>
+    <text x="125" y="1272" fontSize="31" fontWeight="600" fill={footer}>Baixe na Play Store</text>
     <text x="1012" y="1272" textAnchor="end" fontSize="27" fontWeight="500" fill={accent}>Grátis para Android</text>
   </svg>
 }
