@@ -7,8 +7,8 @@ const posterFonts = [
   { family: 'IBM Plex Sans', file: 'ibm-plex-sans.woff2', style: 'normal', weight: '400 700' },
 ] as const
 const posterPalettes = {
-  dark: { accent: '#6de5ff', bg: '#132743', glow: '#305c95', ink: '#f5fbfc', copy: '#e6f5f4', footer: '#ffffff', ornament: '#6de5ff', shadow: .66 },
-  light: { accent: '#075b77', bg: '#f3f8fc', glow: '#cee7f8', ink: '#112943', copy: '#294863', footer: '#112943', ornament: '#5186ad', shadow: .28 },
+  dark: { accent: '#83eaff', bg: '#10233f', glow: '#244a7c', ink: '#f5fbfc', copy: '#d9e9f6', ornament: '#92c4e9', panel: '#172f55', button: '#9beeff', buttonInk: '#10233f', shadow: .55 },
+  light: { accent: '#075672', bg: '#f5faff', glow: '#dcecf9', ink: '#102a45', copy: '#294961', ornament: '#41759f', panel: '#d6e7f8', button: '#133756', buttonInk: '#f5fbfc', shadow: .22 },
 } as const
 const editions = [
   { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.bg },
@@ -33,10 +33,12 @@ const posts = [
 type Post = (typeof posts)[number]
 const width = 1080
 const height = 1350
-const screenWidth = 410
+const screenWidth = 416
 const screenHeight = screenWidth * 2712 / 1220
 const phoneWidth = screenWidth + 24
 const phoneHeight = screenHeight + 24
+const phoneX = 555
+const phoneY = 167
 const indexLabel = (index: number) => String(index + 1).padStart(2, '0')
 const control = 'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-4 text-sm font-extrabold transition-colors'
 
@@ -74,53 +76,54 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow, ink, copy, footer, ornament, shadow } = posterPalettes[edition]
+  const { accent, bg, glow, ink, copy, ornament, panel, button, buttonInk, shadow } = posterPalettes[edition]
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
-      <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
+      <radialGradient id={id('bg')} cx="89%" cy="53%" r="83%">
         <stop stopColor={glow}/><stop offset="1" stopColor={bg}/>
       </radialGradient>
-      <linearGradient id={id('fade')} x1="0" x2="0" y1="0" y2="1">
-        <stop stopColor={bg} stopOpacity="0"/><stop offset=".83" stopColor={bg}/>
+      <linearGradient id={id('panel')} x1="0" x2="0" y1="0" y2="1">
+        <stop stopColor={panel}/><stop offset="1" stopColor={panel} stopOpacity=".38"/>
       </linearGradient>
-      <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor={accent} stopOpacity=".7"/><stop offset=".48" stopColor="#2b4855"/><stop offset="1" stopColor="#0d1c25"/></linearGradient>
-      <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={ornament} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
-      <clipPath id={id('canvas')}><rect width={width} height={height}/></clipPath>
-      <clipPath id={id('screen')}><rect x="12" y="12" width={screenWidth} height={screenHeight} rx="32"/></clipPath>
-      <filter id={id('shadow')} x="-30%" y="-20%" width="160%" height="145%"><feDropShadow dx="0" dy="20" stdDeviation="22" floodColor="#02080e" floodOpacity={shadow}/></filter>
+      <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor="#87aec8"/><stop offset=".52" stopColor="#39566d"/><stop offset="1" stopColor="#112236"/></linearGradient>
+      <pattern id={id('grid')} width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill={ornament} fillOpacity=".32"/></pattern>
+      <clipPath id={id('panel-clip')}><rect x="517" y="105" width="491" height="1065" rx="245.5"/></clipPath>
+      <clipPath id={id('screen')}><rect x="12" y="12" width={screenWidth} height={screenHeight} rx="29"/></clipPath>
+      <filter id={id('shadow')} x="-35%" y="-20%" width="170%" height="145%"><feDropShadow dx="0" dy="22" stdDeviation="25" floodColor="#061424" floodOpacity={shadow}/></filter>
     </defs>
     <rect width={width} height={height} fill={url('bg')}/>
-    <g clipPath={url('canvas')}>
-      <rect y="560" width={width} height="730" fill={url('grid')}/>
-      {[330, 390, 450, 510].map(radius => <circle key={radius} cx="806" cy="920" r={radius} fill="none" stroke={ornament} strokeWidth="2" strokeOpacity=".21"/>)}
-      <path d="M0 1020l245-180 230 65 256-238 349-105" stroke={ornament} strokeOpacity=".52" strokeWidth="3" fill="none"/>
-      <rect y="1080" width={width} height="270" fill={url('fade')}/>
+    <g clipPath={url('panel-clip')}>
+      <rect x="517" y="105" width="491" height="1065" fill={url('panel')}/>
+      <rect x="504" y="105" width="516" height="1065" fill={url('grid')}/>
     </g>
-    <circle cx="76" cy="309" r="7" fill={accent}/>
-    <text x="96" y="317" fontSize="23" fontWeight="600" letterSpacing="3.6" fill={accent}>{post.label}</text>
+    <rect x="517" y="105" width="491" height="1065" rx="245.5" fill="none" stroke={ornament} strokeWidth="2" strokeOpacity=".30"/>
+    <path d="M735 140h61m-30-11v22M741 1146h52" stroke={ornament} strokeWidth="2.5" strokeLinecap="round" strokeOpacity=".68"/>
+    <path d="M74 300h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
+    <text x="125" y="308" fontSize="23" fontWeight="600" letterSpacing="2.8" fill={accent}>{post.label}</text>
     {post.title.map((line, lineIndex) => {
       const emphasis = lineIndex === post.title.length - 1
-      return <text key={line} x="64" y={419 + lineIndex * 85} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 78 : 72} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2 : -2.7} fill={emphasis ? accent : ink}>{line}</text>
+      return <text key={line} x="70" y={416 + lineIndex * 88} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 82 : 71} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2.4 : -2.9} fill={emphasis ? accent : ink}>{line}</text>
     })}
-    <text x="68" y="668" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="68" dy="43">{post.lines[1]}</tspan></text>
-    <g transform={`translate(555 218) rotate(-3 ${phoneWidth / 2} ${phoneHeight / 2})`}>
-      <rect width={phoneWidth} height={phoneHeight} rx="43" fill="#07121e" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
+    <text x="74" y="670" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="74" dy="44">{post.lines[1]}</tspan></text>
+    <g transform={`translate(${phoneX} ${phoneY})`}>
+      <path d="M-2 190v48m0 18v48m${phoneWidth + 4} -88v65" fill="none" stroke="#638098" strokeWidth="5" strokeLinecap="round"/>
+      <rect width={phoneWidth} height={phoneHeight} rx="41" fill="#091522" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
       <g clipPath={url('screen')}>
         <rect x="12" y="12" width={screenWidth} height={screenHeight} fill="#192f3e"/>
         <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
         <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
       </g>
     </g>
-    <g transform="translate(68 807)">
-      <path d="M0 0h365" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
-      <rect x="0" y="23" width="48" height="48" rx="12" fill={bg} stroke={accent} strokeWidth="2"/>
-      <svg x="12" y="35" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-      <text x="64" y="55" fill={accent} fontSize="26" fontWeight="600">{post.feature}</text>
+    <g transform="translate(74 786)">
+      <rect width="46" height="46" rx="13" fill={panel} stroke={ornament} strokeOpacity=".47" strokeWidth="2"/>
+      <svg x="11" y="11" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
+      <text x="61" y="31" fill={accent} fontSize="25" fontWeight="600">{post.feature}</text>
     </g>
-    <path d="M70 1209h940" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
-    <svg x="69" y="1242" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg>
-    <text x="125" y="1272" fontSize="31" fontWeight="600" fill={footer}>Baixe na Play Store</text>
-    <text x="1012" y="1272" textAnchor="end" fontSize="27" fontWeight="500" fill={accent}>Grátis para Android</text>
+    <path d="M74 1198h932" stroke={ornament} strokeOpacity=".42" strokeWidth="2"/>
+    <rect x="74" y="1224" width="371" height="68" rx="34" fill={button}/>
+    <svg x="96" y="1242" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke={buttonInk} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg>
+    <text x="142" y="1268" fontSize="29" fontWeight="600" fill={buttonInk}>Baixe na Play Store</text>
+    <text x="1006" y="1267" textAnchor="end" fontSize="25" fontWeight="500" fill={copy}>Grátis para Android</text>
   </svg>
 }
 
@@ -304,18 +307,17 @@ export default function App() {
       </section>
 
       <section data-gallery aria-labelledby="collection-heading" className="border-t border-[#263640] pt-6 pb-11">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
-          <div><h2 id="collection-heading" className="text-[26px] leading-tight font-extrabold tracking-[-0.04em]">Posts da campanha</h2><p className="mt-1.5 text-sm font-medium text-[#a9b8c3]">{posts.length} artes prontas para o feed</p></div>
-          <p className="rounded-lg border border-[#2a3d49] bg-[#101b24] px-3 py-2 text-sm font-bold text-[#c5d1da]">PNG em alta resolução · {exportWidth} × {exportHeight} px</p>
-        </div>
-        <div role="group" aria-label="Fundo dos posts" className="mb-6 inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-[#2a3d49] bg-[#101b24] p-1">
-          {editions.map(option => <button key={option.id} type="button" aria-pressed={edition.id === option.id} disabled={busy !== null} onClick={() => setEdition(option)} className={`${control} ${edition.id === option.id ? 'bg-[#273d4b] text-white' : 'text-[#c5d1da] hover:bg-[#1b2d38]'}`}><span aria-hidden="true" className="size-3.5 rounded-full border border-[#7995ab]" style={{ backgroundColor: option.swatch }}/>{option.label}</button>)}
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-5 gap-y-4">
+          <div><h2 id="collection-heading" className="text-[26px] leading-tight font-extrabold tracking-[-0.04em]">Posts da campanha</h2><p className="mt-1.5 text-sm font-medium text-[#a9b8c3]">{posts.length} artes por pacote · PNG {exportWidth} × {exportHeight} px</p></div>
+          <div role="group" aria-label="Fundo dos posts" className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-[#2a3d49] bg-[#101b24] p-1">
+            {editions.map(option => <button key={option.id} type="button" aria-pressed={edition.id === option.id} disabled={busy !== null} onClick={() => setEdition(option)} className={`${control} ${edition.id === option.id ? 'bg-[#273d4b] text-white ring-1 ring-inset ring-[#63859a]' : 'text-[#c5d1da] hover:bg-[#1b2d38]'}`}><span aria-hidden="true" className="size-3.5 rounded-full border border-[#7995ab]" style={{ backgroundColor: option.swatch }}/>{option.label}</button>)}
+          </div>
         </div>
         <div className="grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:gap-6">
           {posts.map((item, index) => <article key={item.id} className="min-w-0 rounded-xl border border-[#263946] bg-[#111d27] transition-colors hover:border-[#4c786f]">
             <button type="button" aria-label={`Prévia: ${item.name}. ${item.title.join(' ')}`} aria-haspopup="dialog" className="group relative block w-full overflow-hidden rounded-t-[11px] text-left focus-visible:z-10 focus-visible:outline-mint" onClick={e => { trigger.current = e.currentTarget; setActive(index) }}>
               <Poster post={item} edition={edition.id}/>
-              <span className="pointer-events-none absolute right-3 bottom-3 grid size-11 translate-y-1 place-items-center rounded-lg border border-[#48635f] bg-[#0b1a20] text-mint opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"><Icon name="expand"/></span>
+              <span className="pointer-events-none absolute top-3 right-3 grid size-11 place-items-center rounded-lg border border-[#48635f] bg-[#0b1a20] text-mint transition sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"><Icon name="expand"/></span>
             </button>
             <div className="flex min-h-[74px] items-center justify-between gap-1 border-t border-[#263946] py-2 pr-2 pl-3.5">
               <div className="min-w-0"><p className="text-xs font-extrabold tracking-[0.13em] text-[#83d9bd]">POST {indexLabel(index)}</p><h3 className="mt-0.5 text-sm leading-5 font-extrabold">{item.name}</h3></div>
