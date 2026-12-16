@@ -154,24 +154,13 @@ function embed(path: string) {
   return promise
 }
 
-const pngScales = { standard: 1, high: 2 } as const
-type PngQuality = keyof typeof pngScales
+const exportWidth = width * 2
+const exportHeight = height * 2
 
-function ResolutionSelect({ value, onChange, disabled }: { value: PngQuality; onChange: (value: PngQuality) => void; disabled: boolean }) {
-  return <label className="flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold text-[#c5d1da]">
-    Resolução do PNG
-    <select value={value} disabled={disabled} onChange={e => onChange(e.currentTarget.value as PngQuality)} className="min-h-11 max-w-full rounded-lg border border-[#36505d] bg-[#101b24] py-2 pr-3 pl-2 text-[#e6eef3] disabled:cursor-wait">
-      <option value="high">Alta · {width * 2} × {height * 2}</option>
-      <option value="standard">Padrão · {width} × {height}</option>
-    </select>
-  </label>
-}
-
-async function makePng(post: Post, quality: PngQuality) {
+async function makePng(post: Post) {
   const original = document.querySelector<SVGSVGElement>(`[data-gallery] [data-poster="${post.id}"]`)
   if (!original) throw new Error('Arte não encontrada')
   const svg = original.cloneNode(true) as SVGSVGElement
-  const exportWidth = width * pngScales[quality], exportHeight = height * pngScales[quality]
   svg.removeAttribute('class')
   svg.setAttribute('width', String(exportWidth))
   svg.setAttribute('height', String(exportHeight))
@@ -250,7 +239,6 @@ export default function App() {
   const [active, setActive] = useState<number | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [message, setMessage] = useState('')
-  const [quality, setQuality] = useState<PngQuality>('high')
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
   const post = active === null ? null : posts[active]
@@ -273,13 +261,12 @@ export default function App() {
     setBusy(item?.id ?? 'all')
     setMessage('')
     try {
-      const suffix = quality === 'high' ? '-alta' : ''
-      const filename = (p: Post) => `quittopay-${indexLabel(posts.indexOf(p))}-${p.id}${suffix}.png`
-      if (item) save(await makePng(item, quality), filename(item))
+      const filename = (p: Post) => `quittopay-${indexLabel(posts.indexOf(p))}-${p.id}-alta.png`
+      if (item) save(await makePng(item), filename(item))
       else {
         const files: { filename: string; blob: Blob }[] = []
-        for (const p of posts) files.push({ filename: filename(p), blob: await makePng(p, quality) })
-        save(await zip(files), `quittopay-nova-colecao-instagram${suffix}.zip`)
+        for (const p of posts) files.push({ filename: filename(p), blob: await makePng(p) })
+        save(await zip(files), 'quittopay-nova-colecao-instagram-alta.zip')
       }
       setMessage(item ? 'Download do post iniciado.' : 'Download da coleção iniciado.')
     } catch { setMessage('Não foi possível preparar o download. Tente novamente.') }
@@ -307,7 +294,7 @@ export default function App() {
       <section data-gallery aria-labelledby="collection-heading" className="border-t border-[#263640] pt-6 pb-11">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
           <div><h2 id="collection-heading" className="text-[26px] leading-tight font-extrabold tracking-[-0.04em]">Posts da campanha</h2><p className="mt-1.5 text-sm font-medium text-[#a9b8c3]">{posts.length} artes prontas para o feed</p></div>
-          <ResolutionSelect value={quality} onChange={setQuality} disabled={busy !== null}/>
+          <p className="rounded-lg border border-[#2a3d49] bg-[#101b24] px-3 py-2 text-sm font-bold text-[#c5d1da]">PNG em alta resolução · {exportWidth} × {exportHeight} px</p>
         </div>
         <div className="grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:gap-6">
           {posts.map((item, index) => <article key={item.id} className="min-w-0 rounded-xl border border-[#263946] bg-[#111d27] transition-colors hover:border-[#4c786f]">
@@ -330,7 +317,7 @@ export default function App() {
 
     {message && !showing && <p role="status" className="fixed right-4 bottom-4 z-20 max-w-[calc(100%-2rem)] rounded-lg border border-[#356c5a] bg-[#112a23] p-4 text-sm font-bold text-[#cff8e9] shadow-lg">{message}<button onClick={() => setMessage('')} aria-label="Dispensar aviso" className="ml-2 inline-grid size-11 place-items-center rounded-md"><Icon name="close" size={16}/></button></p>}
 
-    <dialog ref={dialog} aria-labelledby="preview-title" className="fixed m-auto max-h-[92dvh] w-[min(94%,620px)] overflow-auto rounded-2xl border border-[#365156] bg-[#111d27] p-0 text-[#f4f8f8] backdrop:bg-[#05090ddc]" onClose={closePreview} onClick={e => { if (e.target === e.currentTarget) closePreview() }} onKeyDown={e => { if (!(e.target instanceof HTMLSelectElement) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); changePost(e.key === 'ArrowLeft' ? -1 : 1) } }}>
+    <dialog ref={dialog} aria-labelledby="preview-title" className="fixed m-auto max-h-[92dvh] w-[min(94%,620px)] overflow-auto rounded-2xl border border-[#365156] bg-[#111d27] p-0 text-[#f4f8f8] backdrop:bg-[#05090ddc]" onClose={closePreview} onClick={e => { if (e.target === e.currentTarget) closePreview() }} onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); changePost(e.key === 'ArrowLeft' ? -1 : 1) } }}>
       {post && active !== null && <div>
         <header className="flex items-center justify-between gap-4 p-4"><div><p className="text-xs font-extrabold tracking-[0.13em] text-[#83d9bd]">POST {indexLabel(active)} DE {indexLabel(posts.length - 1)}</p><h2 id="preview-title" className="mt-0.5 text-xl font-extrabold">{post.name}</h2></div><button type="button" onClick={closePreview} aria-label="Fechar prévia" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]"><Icon name="close"/></button></header>
         <div className="mx-auto w-full max-w-[min(100%,56dvh)] px-3"><Poster post={post}/></div>
@@ -338,8 +325,7 @@ export default function App() {
         {message && <p role="status" className="px-4 pt-2 text-sm font-bold text-mint">{message}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2 p-4">
           <div className="flex gap-2"><button aria-label="Post anterior" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]" onClick={() => changePost(-1)}><Icon name="left"/></button><button aria-label="Próximo post" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]" onClick={() => changePost(1)}><Icon name="right"/></button></div>
-          <ResolutionSelect value={quality} onChange={setQuality} disabled={busy !== null}/>
-          <button disabled={busy !== null} className={`${control} bg-mint text-[#07251c] hover:bg-[#88f5c8] disabled:bg-[#368b71]`} onClick={() => void download(post)}><Icon name="download"/>{busy === post.id ? 'Preparando…' : 'Baixar PNG'}</button>
+          <button disabled={busy !== null} className={`${control} bg-mint text-[#07251c] hover:bg-[#88f5c8] disabled:bg-[#368b71]`} onClick={() => void download(post)}><Icon name="download"/>{busy === post.id ? 'Preparando…' : 'Baixar PNG em alta'}</button>
         </div>
       </div>}
     </dialog>
