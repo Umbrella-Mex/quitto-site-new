@@ -8,10 +8,10 @@ const posterFonts = [
 ] as const
 const posterPalettes = {
   dark: { accent: '#9aebfc', top: '#102744', mid: '#1d426c', transition: '#31547a', base: '#527295', ink: '#f5fbfc', copy: '#e0edf7', shadow: .56 },
-  light: { accent: '#a5edfb', top: '#10345b', mid: '#1f4e7a', transition: '#6690b7', base: '#e7f2fa', ink: '#f5fbfc', copy: '#e0edf7', shadow: .34 },
+  light: { accent: '#075b77', bg: '#f3f8fc', glow: '#cee7f8', ink: '#112943', copy: '#294863', ornament: '#5186ad', shadow: .28 },
 } as const
 const editions = [
-  { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.base },
+  { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.bg },
   { id: 'dark', label: 'Fundo escuro', filename: 'escuro', swatch: posterPalettes.dark.top },
 ] as const
 type Edition = (typeof editions)[number]
@@ -31,6 +31,17 @@ const posts = [
 ] as const
 
 type Post = (typeof posts)[number]
+const lightTitleLines: Record<Post['id'], readonly string[]> = {
+  inicio: ['Suas finanças', 'em um só', 'lugar.'],
+  contas: ['Vencimentos', 'sempre', 'à vista.'],
+  gastos: ['Registre', 'os gastos', 'do dia.'],
+  graficos: ['Para onde', 'vai seu', 'dinheiro?'],
+  faturas: ['Entenda', 'melhor', 'sua fatura.'],
+  voz: ['Registre', 'gastos', 'por voz.'],
+  metas: ['Veja sua', 'meta ganhar', 'forma.'],
+  analises: ['Saiba onde', 'ajustar seus', 'gastos.'],
+  orcamento: ['Planeje', 'melhor', 'seu mês.'],
+}
 const width = 1080
 const height = 1350
 const screenWidth = 420
@@ -70,11 +81,66 @@ function Brand({ small = false }: { small?: boolean }) {
   </span>
 }
 
-function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
+function LightPoster({ post }: { post: Post }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, top, mid, transition, base, ink, copy, shadow } = posterPalettes[edition]
+  const { accent, bg, glow, ink, copy, ornament, shadow } = posterPalettes.light
+  const title = lightTitleLines[post.id]
+  const screenW = 410
+  const screenH = screenW * 2712 / 1220
+  const frameW = screenW + 24
+  const frameH = screenH + 24
+  return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
+    <defs>
+      <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
+        <stop stopColor={glow}/><stop offset="1" stopColor={bg}/>
+      </radialGradient>
+      <linearGradient id={id('fade')} x1="0" x2="0" y1="0" y2="1">
+        <stop stopColor={bg} stopOpacity="0"/><stop offset=".83" stopColor={bg}/>
+      </linearGradient>
+      <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor={accent} stopOpacity=".7"/><stop offset=".48" stopColor="#2b4855"/><stop offset="1" stopColor="#0d1c25"/></linearGradient>
+      <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={ornament} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
+      <clipPath id={id('screen')}><rect x="12" y="12" width={screenW} height={screenH} rx="32"/></clipPath>
+      <filter id={id('shadow')} x="-30%" y="-20%" width="160%" height="145%"><feDropShadow dx="0" dy="20" stdDeviation="22" floodColor="#02080e" floodOpacity={shadow}/></filter>
+    </defs>
+    <rect width={width} height={height} fill={url('bg')}/>
+    <rect y="560" width={width} height="730" fill={url('grid')}/>
+    <path d="M0 1020l245-180 230 65 256-238 349-105" stroke={ornament} strokeOpacity=".52" strokeWidth="3" fill="none"/>
+    <rect y="1080" width={width} height="270" fill={url('fade')}/>
+    <circle cx="76" cy="309" r="7" fill={accent}/>
+    <text x="96" y="317" fontSize="23" fontWeight="600" letterSpacing="3.6" fill={accent}>{post.label}</text>
+    {title.map((line, lineIndex) => {
+      const emphasis = lineIndex === title.length - 1
+      return <text key={line} x="64" y={419 + lineIndex * 85} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 78 : 72} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2 : -2.7} fill={emphasis ? accent : ink}>{line}</text>
+    })}
+    <text x="68" y="668" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="68" dy="43">{post.lines[1]}</tspan></text>
+    <g transform={`translate(555 218) rotate(-3 ${frameW / 2} ${frameH / 2})`}>
+      <rect width={frameW} height={frameH} rx="43" fill="#07121e" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
+      <g clipPath={url('screen')}>
+        <rect x="12" y="12" width={screenW} height={screenH} fill="#192f3e"/>
+        <text x={frameW / 2} y={frameH / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
+        <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenW} height={screenH} preserveAspectRatio="xMidYMid meet"/>
+      </g>
+    </g>
+    <g transform="translate(68 807)">
+      <path d="M0 0h365" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
+      <rect x="0" y="23" width="48" height="48" rx="12" fill={bg} stroke={accent} strokeWidth="2"/>
+      <svg x="12" y="35" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
+      <text x="64" y="55" fill={accent} fontSize="26" fontWeight="600">{post.feature}</text>
+    </g>
+  </svg>
+}
+
+function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
+  return edition === 'light' ? <LightPoster post={post}/> : <DarkPoster post={post}/>
+}
+
+function DarkPoster({ post }: { post: Post }) {
+  const key = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = (suffix: string) => `${key}-${suffix}`
+  const url = (suffix: string) => `url(#${id(suffix)})`
+  const { accent, top, mid, transition, base, ink, copy, shadow } = posterPalettes.dark
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
       <linearGradient id={id('bg')} x1="0%" y1="0%" x2="0%" y2="100%">
