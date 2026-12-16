@@ -20,7 +20,7 @@ function Icon({ name, size = 20 }: { name: keyof typeof glyph; size?: number }) 
 
 function Logo() {
   return <a href={base} aria-label="QuittoPay, início" className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg">
-    <img src={`${base}campanha/marca.webp`} width="39" height="39" alt="" className="size-[39px] rounded-[11px] border border-[#dceaf0] bg-white"/>
+    <img src={`${base}site/marca-transparente.webp`} width="39" height="39" alt="" className="size-[39px] object-contain"/>
     <span className="font-sans text-[23px] leading-none font-extrabold tracking-[-.065em]">Quitto<span className="text-campaign-accent">Pay</span></span>
   </a>
 }
