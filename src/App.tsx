@@ -28,6 +28,8 @@ const posts = [
   { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua meta', 'ganhar forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], feature: 'Progresso das metas', icon: 'check' },
   analysisPost,
   { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
+  { id: 'importacao', name: 'Importação de documentos', label: 'IMPORTAÇÃO', title: ['Importe contas', 'e documentos.'], lines: ['Traga contas, faturas, boletos', 'e comprovantes para o app.'], feature: 'Documentos em um só lugar', icon: 'file', illustration: 'import' },
+  { id: 'privacidade', name: 'Privacidade dos dados', label: 'PRIVACIDADE', title: ['Seus dados', 'no seu aparelho.'], lines: ['Seus dados ficam armazenados', 'somente no seu aparelho.'], feature: 'Armazenamento local', icon: 'shield', illustration: 'privacy' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -41,6 +43,8 @@ const lightTitleLines: Record<Post['id'], readonly string[]> = {
   metas: ['Veja sua', 'meta ganhar', 'forma.'],
   analises: ['Saiba onde', 'ajustar seus', 'gastos.'],
   orcamento: ['Planeje', 'melhor', 'seu mês.'],
+  importacao: ['Importe', 'contas e', 'documentos.'],
+  privacidade: ['Seus dados', 'no seu', 'aparelho.'],
 }
 const width = 1080
 const height = 1350
@@ -61,6 +65,8 @@ const glyphs: Record<string, React.ReactNode> = {
   check: <path d="m5 12 4 4L19 6"/>,
   chart: <path d="M4 4v16h16M9 15v-3m5 3V8m5 7V5"/>,
   mic: <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-4 0h8"/></>,
+  file: <path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9l-6-6Zm0 0v6h6m-7 3v5m-2-2 2 2 2-2"/>,
+  shield: <path d="M12 22s7-3 7-10V6l-7-4-7 4v6c0 7 7 10 7 10Zm-3-10 2 2 4-4"/>,
   left: <path d="m15 18-6-6 6-6"/>,
   right: <path d="m9 18 6-6-6-6"/>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
@@ -79,6 +85,38 @@ function Brand({ small = false }: { small?: boolean }) {
     </span>
     <span className={`font-extrabold tracking-[-0.045em] ${small ? 'text-base' : 'text-xl'}`}>Quitto<span className="text-mint">Pay</span></span>
   </span>
+}
+
+function PhoneScreen({ post, screenW, screenH }: { post: Post; screenW: number; screenH: number }) {
+  if (!('illustration' in post)) return <>
+    <rect x="12" y="12" width={screenW} height={screenH} fill="#192f3e"/>
+    <text x={12 + screenW / 2} y={12 + screenH / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
+    <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenW} height={screenH} preserveAspectRatio="xMidYMid meet"/>
+  </>
+
+  const importing = post.illustration === 'import'
+  return <svg x="12" y="12" width={screenW} height={screenH} viewBox="0 0 410 912" fontFamily="'IBM Plex Sans', Arial, sans-serif">
+    <rect width="410" height="912" fill="#102439"/>
+    <path d="M45 94h320M45 816h320" stroke="#36556b" strokeWidth="2"/>
+    <rect x="168" y="27" width="74" height="8" rx="4" fill="#537086"/>
+    <text x="205" y="151" textAnchor="middle" fill="#cbe9fa" fontSize="24" fontWeight="600">{importing ? 'Documentos' : 'Privacidade'}</text>
+    {importing ? <>
+      <rect x="132" y="204" width="146" height="146" rx="30" fill="#173c55" stroke="#426979" strokeWidth="2"/>
+      <svg x="160" y="232" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#9ceaff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{glyphs.file}</svg>
+      {['Contas', 'Faturas', 'Boletos', 'Comprovantes'].map((label, index) => <g key={label} transform={`translate(38 ${402 + index * 88})`}>
+        <rect width="334" height="66" rx="14" fill="#1b354b" stroke="#3e6076" strokeWidth="2"/>
+        <path d="M23 20h15l7 7v19H23Zm15 0v8h7" fill="none" stroke="#9ceaff" strokeWidth="2" strokeLinejoin="round"/>
+        <text x="62" y="43" fill="#f5fbff" fontSize="26" fontWeight="500">{label}</text>
+      </g>)}
+    </> : <>
+      <rect x="46" y="244" width="318" height="318" rx="39" fill="#173c55" stroke="#426979" strokeWidth="2"/>
+      <path d="M79 333v-43h43m166 0h43v43m0 140v43h-43m-166 0H79v-43" fill="none" stroke="#6291ab" strokeWidth="3" strokeLinecap="round"/>
+      <svg x="111" y="311" width="188" height="188" viewBox="0 0 24 24" fill="none" stroke="#9ceaff" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">{glyphs.shield}</svg>
+      <text x="205" y="639" textAnchor="middle" fill="#f5fbff" fontSize="30" fontWeight="600">Somente no aparelho</text>
+      <text x="205" y="684" textAnchor="middle" fill="#cbe9fa" fontSize="24">Armazenamento local</text>
+    </>}
+    <rect x="156" y="857" width="98" height="6" rx="3" fill="#6c889d"/>
+  </svg>
 }
 
 function LightPoster({ post }: { post: Post }) {
@@ -118,9 +156,7 @@ function LightPoster({ post }: { post: Post }) {
     <g transform={`translate(555 218) rotate(-3 ${frameW / 2} ${frameH / 2})`}>
       <rect width={frameW} height={frameH} rx="43" fill="#07121e" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
       <g clipPath={url('screen')}>
-        <rect x="12" y="12" width={screenW} height={screenH} fill="#192f3e"/>
-        <text x={frameW / 2} y={frameH / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
-        <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenW} height={screenH} preserveAspectRatio="xMidYMid meet"/>
+        <PhoneScreen post={post} screenW={screenW} screenH={screenH}/>
       </g>
     </g>
     <g transform="translate(68 807)">
@@ -169,9 +205,7 @@ function DarkPoster({ post }: { post: Post }) {
       <path d={`M${phoneWidth + 10} 213v55m0 32v40`} stroke="#adc4d4" strokeWidth="3" strokeLinecap="round"/>
       <rect width={phoneWidth} height={phoneHeight} rx="41" fill="#091522" stroke={url('edge')} strokeWidth="3"/>
       <g clipPath={url('screen')}>
-        <rect x="12" y="12" width={screenWidth} height={screenHeight} fill="#192f3e"/>
-        <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
-        <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
+        <PhoneScreen post={post} screenW={screenWidth} screenH={screenHeight}/>
       </g>
     </g>
   </svg>
