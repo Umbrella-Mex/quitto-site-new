@@ -3,11 +3,11 @@ import { useEffect, useId, useRef, useState } from 'react'
 const asset = (name: string) => `${import.meta.env.BASE_URL}campanha/${name}`
 
 const posts = [
-  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas contas,', 'no lugar certo.'], description: 'Contas, gastos, metas e listas em um só app.', lines: ['Contas, gastos, metas e listas', 'em um só app.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', chip: 'Contas, gastos e metas', icon: 'grid', angle: -9, x: 316, size: 108 },
-  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Seu mês,', 'sob controle.'], description: 'Saiba o que entra, o que sai e quanto sobra.', lines: ['Saiba o que entra, o que sai', 'e quanto sobra.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', chip: 'Saldo do mês', icon: 'wallet', angle: 9, x: 242, size: 111 },
-  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre à vista.'], description: 'Veja o que já foi pago e o que ainda está pendente.', lines: ['Veja o que já foi pago e o que', 'ainda está pendente.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', chip: 'Vencimentos à vista', icon: 'check', angle: -8, x: 320, size: 105 },
-  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde vai', 'seu dinheiro?'], description: 'Compare renda e gastos e entenda seus hábitos.', lines: ['Compare renda e gastos', 'e entenda seus hábitos.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', chip: 'Renda × gastos', icon: 'chart', angle: 8, x: 218, size: 106 },
-  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Você fala.', 'O app registra.'], description: 'Registre gastos e consulte contas com a sua voz.', lines: ['Registre gastos e consulte contas', 'com a sua voz.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', chip: 'Comandos em português', icon: 'mic', angle: -7, x: 310, size: 104 },
+  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas contas,', 'no lugar certo.'], description: 'Contas, gastos, metas e listas em um só app.', lines: ['Contas, gastos, metas e listas', 'em um só app.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', chip: 'Contas, gastos e metas', icon: 'grid', angle: -7, size: 108 },
+  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Seu mês,', 'sob controle.'], description: 'Saiba o que entra, o que sai e quanto sobra.', lines: ['Saiba o que entra, o que sai', 'e quanto sobra.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', chip: 'Saldo do mês', icon: 'wallet', angle: 7, size: 111 },
+  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre à vista.'], description: 'Veja o que já foi pago e o que ainda está pendente.', lines: ['Veja o que já foi pago e o que', 'ainda está pendente.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', chip: 'Vencimentos à vista', icon: 'check', angle: -7, size: 105 },
+  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde vai', 'seu dinheiro?'], description: 'Compare renda e gastos e entenda seus hábitos.', lines: ['Compare renda e gastos', 'e entenda seus hábitos.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', chip: 'Renda × gastos', icon: 'chart', angle: 7, size: 106 },
+  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Você fala.', 'O app registra.'], description: 'Registre gastos e consulte contas com a sua voz.', lines: ['Registre gastos e consulte contas', 'com a sua voz.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', chip: 'Comandos em português', icon: 'mic', angle: -7, size: 104 },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -51,8 +51,6 @@ function Poster({ post, index }: { post: Post; index: number }) {
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
   const { accent, bg, glow } = post
-  const chipX = index % 2 === 0 ? 68 : 496
-  const chipY = index % 2 === 0 ? 961 : 1035
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="Manrope, Arial, sans-serif">
     <defs>
       <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
@@ -64,7 +62,7 @@ function Poster({ post, index }: { post: Post; index: number }) {
       <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor={accent} stopOpacity=".7"/><stop offset=".48" stopColor="#2b4855"/><stop offset="1" stopColor="#0d1c25"/></linearGradient>
       <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={accent} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
       <clipPath id={id('canvas')}><rect width={width} height={height}/></clipPath>
-      <clipPath id={id('screen')}><rect x="17" y="17" width="579" height="1034" rx="56"/></clipPath>
+      <clipPath id={id('screen')}><rect x="17" y="17" width="579" height="1120" rx="56"/></clipPath>
       <clipPath id={id('logo')}><rect x="68" y="61" width="54" height="54" rx="13"/></clipPath>
     </defs>
     <g clipPath={url('canvas')}>
@@ -82,25 +80,25 @@ function Poster({ post, index }: { post: Post; index: number }) {
       <text x="64" y="350" fontSize={post.size} fontWeight="800" letterSpacing="-6" fill="white">{post.title[0]}</text>
       <text x="64" y="462" fontSize={post.size} fontWeight="800" letterSpacing="-6" fill={accent}>{post.title[1]}</text>
       <text x="70" y="535" fontSize="35" fontWeight="600" fill="#e6f5f4">{post.lines[0]}<tspan x="70" dy="45">{post.lines[1]}</tspan></text>
-      <g transform={`translate(${post.x} 641) rotate(${post.angle} 306 370)`}>
-        <rect x="18" y="29" width="620" height="1080" rx="78" fill="#03101c" opacity=".42"/>
-        <rect width="613" height="1071" rx="73" fill="#07121e" stroke={url('edge')} strokeWidth="4"/>
-        <rect x="17" y="17" width="579" height="1034" rx="56" fill="#172c3b"/>
+      <rect y="1080" width={width} height="270" fill={url('fade')}/>
+      <g transform={`translate(624 583) scale(.51) rotate(${post.angle} 306 577)`}>
+        <rect x="18" y="24" width="620" height="1154" rx="78" fill="#03101c" opacity=".42"/>
+        <rect width="613" height="1154" rx="73" fill="#07121e" stroke={url('edge')} strokeWidth="4"/>
+        <rect x="17" y="17" width="579" height="1120" rx="56" fill="#172c3b"/>
         <g clipPath={url('screen')}>
           <text x="48" y="110" fill={accent} fontSize="36" fontWeight="800">QuittoPay</text>
           <text x="48" y="192" fill="white" fontSize="31">{post.name}</text>
           <rect x="48" y="235" width="515" height="156" rx="24" fill="#26485b"/>
           <rect x="48" y="417" width="515" height="128" rx="24" fill="#26485b"/>
-          <image href={asset(`${post.id}.webp`)} x="17" y="17" width="579" height="1034" preserveAspectRatio="none"/>
+          <image href={asset(`${post.id}.webp`)} x="17" y="17" width="579" height="1120" preserveAspectRatio="none"/>
         </g>
       </g>
-      <rect y="1080" width={width} height="270" fill={url('fade')}/>
-      <g transform={`translate(${chipX} ${chipY})`}>
-        <rect x="0" y="8" width="515" height="106" rx="26" fill="#020c13" opacity=".35"/>
-        <rect width="515" height="106" rx="26" fill={bg} stroke={accent} strokeWidth="2"/>
+      <g transform="translate(68 874)">
+        <rect x="0" y="8" width="470" height="106" rx="26" fill="#020c13" opacity=".35"/>
+        <rect width="470" height="106" rx="26" fill={bg} stroke={accent} strokeWidth="2"/>
         <rect x="19" y="20" width="66" height="66" rx="18" fill={accent}/>
         <svg x="36" y="37" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke={bg} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-        <text x="105" y="65" fill="#ffffff" fontSize="31" fontWeight="800">{post.chip}</text>
+        <text x="105" y="65" fill="#ffffff" fontSize="28" fontWeight="800">{post.chip}</text>
       </g>
       <path d="M70 1209h940" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
       <g color={accent}><svg x="69" y="1242" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg></g>
