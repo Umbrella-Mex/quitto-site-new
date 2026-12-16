@@ -13,7 +13,6 @@ const glyph = {
   shield: <path d="M12 22s7-3 7-10V6l-7-4-7 4v6c0 7 7 10 7 10Zm-3-10 2 2 4-4"/>,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8h3"/></>,
   external: <path d="M13 5h6v6m0-6-8 8m6 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/>,
-  instagram: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></>,
   card: <><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></>,
   voice: <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></>,
   backup: <><path d="M4 8h16v12H4zM3 4h18v4H3zM9 13h6"/></>,
@@ -95,10 +94,9 @@ export default function Landing() {
             </div>
             <p className="mt-4 text-sm leading-6 text-[#c3d1df]">Grátis para Android · Acesso com sua conta Google</p>
           </div>
-          <figure className="flex w-full flex-col items-center px-5 pt-6 pb-4">
+          <div className="flex w-full flex-col items-center px-5 pt-6 pb-4">
             <Phone/>
-            <figcaption className="mt-3 text-center text-sm text-[#c3d1df]">Visão geral do app · Dados demonstrativos</figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -131,7 +129,16 @@ export default function Landing() {
       <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5`}>
         <Logo/>
         <nav aria-label="Links do rodapé" className="flex flex-wrap gap-x-5 text-sm font-semibold text-[#c3d1df]">
-          <a href={instagram} className="inline-flex min-h-11 items-center gap-2 rounded-md hover:text-[#87eadd]"><Icon name="instagram" size={18}/> @quittopay</a>
+          <a href={instagram} aria-label="Instagram do QuittoPay, @quittopay" className="inline-flex min-h-11 items-center gap-2 rounded-md hover:text-[#87eadd]">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+              <defs><radialGradient id="landing-instagram" cx=".25" cy="1" r="1.15"><stop stopColor="#feda75"/><stop offset=".29" stopColor="#fa7e1e"/><stop offset=".58" stopColor="#d62976"/><stop offset=".82" stopColor="#962fbf"/><stop offset="1" stopColor="#4f5bd5"/></radialGradient></defs>
+              <rect width="24" height="24" rx="6" fill="url(#landing-instagram)"/>
+              <rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="white" strokeWidth="1.65"/>
+              <circle cx="12" cy="12" r="3.2" fill="none" stroke="white" strokeWidth="1.65"/>
+              <circle cx="16.25" cy="7.8" r="1" fill="white"/>
+            </svg>
+            @quittopay
+          </a>
           <a href={policy} className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Política de Privacidade</a>
           <a href={terms} className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Termos de Uso</a>
           <a href={`${base}?view=estudio`} className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Estúdio Social</a>
