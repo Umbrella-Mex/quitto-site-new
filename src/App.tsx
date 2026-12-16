@@ -3,16 +3,22 @@ import { useEffect, useId, useRef, useState } from 'react'
 const asset = (name: string) => `${import.meta.env.BASE_URL}campanha/${name}`
 
 const posts = [
-  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', feature: 'Resumo do mês', icon: 'grid' },
-  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', feature: 'Limites por categoria', icon: 'wallet' },
-  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre', 'à vista.'], lines: ['Veja o que já pagou e o que', 'ainda precisa pagar.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', feature: 'Filtros por status', icon: 'check' },
-  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde', 'vai seu', 'dinheiro?'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', feature: 'Renda e gastos lado a lado', icon: 'chart' },
-  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', feature: 'Comandos em português', icon: 'mic' },
+  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só lugar.'], lines: ['Confira seu saldo e as contas', 'que pedem atenção.'], accent: '#6ceab5', glow: '#17614d' },
+  { id: 'contas', name: 'Contas', label: 'CONTAS A PAGAR', title: ['Vencimentos', 'à vista.'], lines: ['Separe o que já pagou do que', 'ainda precisa pagar.'], accent: '#8ee8e4', glow: '#1c5662' },
+  { id: 'gastos', name: 'Gastos', label: 'REGISTRO DE GASTOS', title: ['Registre os', 'gastos do dia.'], lines: ['Da farmácia ao transporte,', 'acompanhe suas despesas.'], accent: '#adf2ba', glow: '#285d4c' },
+  { id: 'graficos', name: 'Ver o mês', label: 'PANORAMA DO MÊS', title: ['Para onde vai', 'seu dinheiro?'], lines: ['Compare o que entrou com', 'o que você gastou no mês.'], accent: '#78dbf6', glow: '#234c70' },
+  { id: 'faturas', name: 'Faturas', label: 'FATURAS DO CARTÃO', title: ['Entenda', 'sua fatura.'], lines: ['Veja quanto cada categoria', 'representa no total do cartão.'], accent: '#6ceab5', glow: '#17614d' },
+  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], accent: '#8ee8e4', glow: '#1c5662' },
+  { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua meta', 'ganhar forma.'], lines: ['Acompanhe quanto já guardou', 'e quanto falta para chegar lá.'], accent: '#adf2ba', glow: '#285d4c' },
+  { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Descubra onde', 'ajustar gastos.'], lines: ['Identifique as categorias que', 'mais pesam no orçamento.'], accent: '#78dbf6', glow: '#234c70' },
+  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor o mês.'], lines: ['Defina limites por categoria', 'e acompanhe o saldo do mês.'], accent: '#6ceab5', glow: '#17614d' },
 ] as const
 
 type Post = (typeof posts)[number]
 const width = 1080
 const height = 1350
+const screenWidth = 374
+const screenHeight = screenWidth * 2712 / 1220
 const indexLabel = (index: number) => String(index + 1).padStart(2, '0')
 const control = 'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-4 text-sm font-extrabold transition-colors'
 
@@ -20,11 +26,6 @@ const glyphs: Record<string, React.ReactNode> = {
   instagram: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></>,
   download: <><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></>,
   expand: <><path d="M14 4h6v6m-10 10H4v-6M20 4l-6 6M4 20l6-6"/></>,
-  grid: <><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></>,
-  wallet: <><path d="M20 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v10H6a2 2 0 0 1-2-2V6m17 9h-5a2 2 0 0 1 0-4h5"/></>,
-  check: <path d="m5 12 4 4L19 6"/>,
-  chart: <><path d="M4 4v16h16M9 15v-3m5 3V8m5 7V5"/></>,
-  mic: <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-4 0h8"/></>,
   left: <path d="m15 18-6-6 6-6"/>,
   right: <path d="m9 18 6-6-6-6"/>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
@@ -46,57 +47,48 @@ function Brand({ small = false }: { small?: boolean }) {
   </span>
 }
 
-function Poster({ post, index }: { post: Post; index: number }) {
+function Poster({ post }: { post: Post }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow } = post
+  const { accent, glow } = post
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="Manrope, Arial, sans-serif">
     <defs>
-      <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
-        <stop stopColor={glow}/><stop offset="1" stopColor={bg}/>
-      </radialGradient>
-      <linearGradient id={id('fade')} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-        <stop stopColor={bg} stopOpacity="0"/><stop offset=".83" stopColor={bg}/>
+      <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#101f2b"/><stop offset=".62" stopColor="#081522"/><stop offset="1" stopColor="#07111a"/>
       </linearGradient>
-      <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor={accent} stopOpacity=".7"/><stop offset=".48" stopColor="#2b4855"/><stop offset="1" stopColor="#0d1c25"/></linearGradient>
-      <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={accent} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
-      <clipPath id={id('canvas')}><rect width={width} height={height}/></clipPath>
-      <clipPath id={id('screen')}><rect x="17" y="17" width="579" height="1120" rx="56"/></clipPath>
+      <radialGradient id={id('panel')} cx="68%" cy="62%" r="72%">
+        <stop stopColor={glow}/><stop offset="1" stopColor="#132836"/>
+      </radialGradient>
+      <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor="#6d8695"/><stop offset=".52" stopColor="#354854"/><stop offset="1" stopColor="#708999"/></linearGradient>
+      <pattern id={id('grid')} width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill={accent} fillOpacity=".27"/></pattern>
+      <clipPath id={id('panel-clip')}><rect x="527" y="122" width="489" height="1039" rx="65"/></clipPath>
+      <clipPath id={id('screen')}><rect x="10" y="10" width={screenWidth} height={screenHeight} rx="31"/></clipPath>
+      <filter id={id('shadow')} x="-30%" y="-20%" width="160%" height="145%"><feDropShadow dx="0" dy="20" stdDeviation="22" floodColor="#02080e" floodOpacity=".66"/></filter>
     </defs>
-    <g clipPath={url('canvas')}>
-      <rect width={width} height={height} fill={url('bg')}/>
-      <rect y="560" width={width} height="730" fill={url('grid')}/>
-      {[330, 390, 450, 510].map((radius) => <circle key={radius} cx={index % 2 ? 260 : 806} cy="920" r={radius} fill="none" stroke={accent} strokeWidth="2" strokeOpacity=".21"/>)}
-      <path d={index % 2 ? 'M0 928l270-128 237 73 234-184 339-80' : 'M0 1020l245-180 230 65 256-238 349-105'} stroke={accent} strokeOpacity=".52" strokeWidth="3" fill="none"/>
-      <circle cx="76" cy="309" r="7" fill={accent}/>
-      <text x="96" y="317" fontSize="25" fontWeight="800" letterSpacing="3" fill={accent}>{post.label}</text>
-      {post.title.map((line, lineIndex) => <text key={line} x="64" y={419 + lineIndex * 86} fontSize="75" fontWeight="800" letterSpacing="-4" fill={lineIndex === 0 ? 'white' : accent}>{line}</text>)}
-      <text x="68" y="668" fontSize="30" fontWeight="500" fill="#e6f5f4">{post.lines[0]}<tspan x="68" dy="42">{post.lines[1]}</tspan></text>
-      <rect y="1080" width={width} height="270" fill={url('fade')}/>
-      <g transform="translate(522 218) scale(.8) rotate(-3 306 577)">
-        <rect x="18" y="24" width="620" height="1154" rx="78" fill="#03101c" opacity=".42"/>
-        <rect width="613" height="1154" rx="73" fill="#07121e" stroke={url('edge')} strokeWidth="4"/>
-        <rect x="17" y="17" width="579" height="1120" rx="56" fill="#172c3b"/>
-        <g clipPath={url('screen')}>
-          <text x="48" y="110" fill={accent} fontSize="36" fontWeight="800">QuittoPay</text>
-          <text x="48" y="192" fill="white" fontSize="31">{post.name}</text>
-          <rect x="48" y="235" width="515" height="156" rx="24" fill="#26485b"/>
-          <rect x="48" y="417" width="515" height="128" rx="24" fill="#26485b"/>
-          <image href={asset(`${post.id}.webp`)} x="17" y="17" width="579" height="1120" preserveAspectRatio="none"/>
-        </g>
-      </g>
-      <g transform="translate(68 807)">
-        <path d="M0 0h365" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
-        <rect x="0" y="23" width="48" height="48" rx="12" fill={bg} stroke={accent} strokeWidth="2"/>
-        <svg x="12" y="35" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-        <text x="64" y="55" fill={accent} fontSize="24" fontWeight="700">{post.feature}</text>
-      </g>
-      <path d="M70 1209h940" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
-      <g color={accent}><svg x="69" y="1242" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg></g>
-      <text x="125" y="1272" fontSize="31" fontWeight="800" fill="white">Baixe na Play Store</text>
-      <text x="1012" y="1272" textAnchor="end" fontSize="27" fontWeight="700" fill={accent}>Grátis para Android</text>
+    <rect width={width} height={height} fill={url('bg')}/>
+    <g clipPath={url('panel-clip')}>
+      <rect x="527" y="122" width="489" height="1039" fill={url('panel')}/>
+      <rect x="527" y="122" width="489" height="1039" fill={url('grid')}/>
+      {[221, 278, 335, 392].map(radius => <circle key={radius} cx="885" cy="747" r={radius} fill="none" stroke={accent} strokeOpacity=".23" strokeWidth="2"/>)}
     </g>
+    <rect x="527" y="122" width="489" height="1039" rx="65" fill="none" stroke={accent} strokeOpacity=".32" strokeWidth="2"/>
+    <path d="M64 447h36" stroke={accent} strokeWidth="3" strokeLinecap="round"/>
+    <text x="115" y="454" fontSize="22" fontWeight="800" letterSpacing="2.3" fill={accent}>{post.label}</text>
+    {post.title.map((line, lineIndex) => <text key={line} x="62" y={555 + lineIndex * 77} fontSize="65" fontWeight="800" letterSpacing="-3.5" fill={lineIndex === 0 ? '#f5fbfc' : accent}>{line}</text>)}
+    <text x="66" y="718" fontSize="29" fontWeight="550" fill="#d1e1e9">{post.lines[0]}<tspan x="66" dy="43">{post.lines[1]}</tspan></text>
+    <g transform="translate(574 216)">
+      <rect width={screenWidth + 20} height={screenHeight + 20} rx="40" fill="#060d14" stroke={url('edge')} strokeWidth="2.5" filter={url('shadow')}/>
+      <g clipPath={url('screen')}>
+        <rect x="10" y="10" width={screenWidth} height={screenHeight} fill="#192f3e"/>
+        <text x="197" y="416" textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="800">{post.name}</text>
+        <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="10" y="10" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
+      </g>
+    </g>
+    <path d="M64 1211h952" stroke="#557483" strokeWidth="2"/>
+    <svg x="64" y="1246" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg>
+    <text x="115" y="1273" fontSize="28" fontWeight="800" fill="#f5fbfc">Baixe no Google Play</text>
+    <text x="1016" y="1272" textAnchor="end" fontSize="22" fontWeight="700" letterSpacing="2" fill={accent}>GRÁTIS PARA ANDROID</text>
   </svg>
 }
 
@@ -245,8 +237,9 @@ export default function App() {
       const filename = (p: Post) => `quittopay-${indexLabel(posts.indexOf(p))}-${p.id}.png`
       if (item) save(await makePng(item), filename(item))
       else {
-        const files = await Promise.all(posts.map(async p => ({ filename: filename(p), blob: await makePng(p) })))
-        save(await zip(files), 'quittopay-colecao-instagram.zip')
+        const files: { filename: string; blob: Blob }[] = []
+        for (const p of posts) files.push({ filename: filename(p), blob: await makePng(p) })
+        save(await zip(files), 'quittopay-nova-colecao-instagram.zip')
       }
       setMessage(item ? 'Download do post iniciado.' : 'Download da coleção iniciado.')
     } catch { setMessage('Não foi possível preparar o download. Tente novamente.') }
@@ -265,21 +258,21 @@ export default function App() {
       <section className="relative isolate py-11 sm:py-14 lg:pt-[60px] lg:pb-[58px]" aria-labelledby="hero-heading">
         <Orbit/>
         <div className="relative">
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-[#245b4a] bg-[#10281f] px-3.5 py-2 text-xs font-extrabold tracking-[0.16em] text-[#78efba]"><Icon name="instagram" size={15}/> CAMPANHA DIGITAL</p>
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-[#245b4a] bg-[#10281f] px-3.5 py-2 text-xs font-extrabold tracking-[0.16em] text-[#78efba]"><Icon name="instagram" size={15}/> NOVA COLEÇÃO</p>
           <h1 id="hero-heading" className="mt-5 max-w-[950px] text-[clamp(2.55rem,6vw,5rem)] leading-[1.03] font-extrabold tracking-[-0.072em]">Posts para <span className="text-mint">Instagram<span className="text-[#a6f7d4]">.</span></span></h1>
-          <p className="mt-5 max-w-[560px] text-base leading-7 font-medium text-[#afbfcb] sm:text-lg">Cinco artes para apresentar o QuittoPay e mostrar como organizar as finanças no dia a dia.</p>
+          <p className="mt-5 max-w-[560px] text-base leading-7 font-medium text-[#afbfcb] sm:text-lg">Uma série para apresentar os recursos do QuittoPay com as telas reais do app.</p>
         </div>
       </section>
 
       <section data-gallery aria-labelledby="collection-heading" className="border-t border-[#263640] pt-6 pb-11">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
-          <div><h2 id="collection-heading" className="text-[26px] leading-tight font-extrabold tracking-[-0.04em]">Posts da campanha</h2><p className="mt-1.5 text-sm font-medium text-[#a9b8c3]">5 artes prontas para o feed</p></div>
+          <div><h2 id="collection-heading" className="text-[26px] leading-tight font-extrabold tracking-[-0.04em]">Posts da campanha</h2><p className="mt-1.5 text-sm font-medium text-[#a9b8c3]">{posts.length} artes prontas para o feed</p></div>
           <span className="inline-flex items-center gap-2 rounded-lg border border-[#2a3d49] bg-[#101b24] px-3 py-2 text-sm font-bold text-[#c5d1da]"><span aria-hidden="true" className="h-3.5 w-3 rounded-[2px] border border-[#88b9af]"/> 1080 × 1350 <span className="text-[#8fa5b4]">·</span> 4:5</span>
         </div>
-        <div className="grid grid-cols-1 gap-4 min-[500px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:gap-6">
           {posts.map((item, index) => <article key={item.id} className="min-w-0 rounded-xl border border-[#263946] bg-[#111d27] transition-colors hover:border-[#4c786f]">
             <button type="button" aria-label={`Prévia: ${item.name}. ${item.title.join(' ')}`} aria-haspopup="dialog" className="group relative block w-full overflow-hidden rounded-t-[11px] text-left focus-visible:z-10 focus-visible:outline-mint" onClick={e => { trigger.current = e.currentTarget; setActive(index) }}>
-              <Poster post={item} index={index}/>
+              <Poster post={item}/>
               <span className="pointer-events-none absolute right-3 bottom-3 grid size-11 translate-y-1 place-items-center rounded-lg border border-[#48635f] bg-[#0b1a20] text-mint opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"><Icon name="expand"/></span>
             </button>
             <div className="flex min-h-[74px] items-center justify-between gap-1 border-t border-[#263946] py-2 pr-2 pl-3.5">
@@ -299,8 +292,8 @@ export default function App() {
 
     <dialog ref={dialog} aria-labelledby="preview-title" className="fixed m-auto max-h-[92dvh] w-[min(94%,620px)] overflow-auto rounded-2xl border border-[#365156] bg-[#111d27] p-0 text-[#f4f8f8] backdrop:bg-[#05090ddc]" onClose={closePreview} onClick={e => { if (e.target === e.currentTarget) closePreview() }} onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); changePost(e.key === 'ArrowLeft' ? -1 : 1) } }}>
       {post && active !== null && <div>
-        <header className="flex items-center justify-between gap-4 p-4"><div><p className="text-xs font-extrabold tracking-[0.13em] text-[#83d9bd]">POST {indexLabel(active)} DE 05</p><h2 id="preview-title" className="mt-0.5 text-xl font-extrabold">{post.name}</h2></div><button type="button" onClick={closePreview} aria-label="Fechar prévia" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]"><Icon name="close"/></button></header>
-        <div className="mx-auto w-full max-w-[min(100%,56dvh)] px-3"><Poster post={post} index={active}/></div>
+        <header className="flex items-center justify-between gap-4 p-4"><div><p className="text-xs font-extrabold tracking-[0.13em] text-[#83d9bd]">POST {indexLabel(active)} DE {indexLabel(posts.length - 1)}</p><h2 id="preview-title" className="mt-0.5 text-xl font-extrabold">{post.name}</h2></div><button type="button" onClick={closePreview} aria-label="Fechar prévia" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]"><Icon name="close"/></button></header>
+        <div className="mx-auto w-full max-w-[min(100%,56dvh)] px-3"><Poster post={post}/></div>
         <p className="px-4 pt-3 text-sm font-semibold text-[#b9cad4]">{post.title.join(' ')} {post.lines.join(' ')}</p>
         {message && <p role="status" className="px-4 pt-2 text-sm font-bold text-mint">{message}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2 p-4">
