@@ -63,23 +63,17 @@ function Poster({ post, index }: { post: Post; index: number }) {
       <pattern id={id('grid')} width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0v75" stroke={accent} strokeOpacity=".13" fill="none" strokeWidth="2"/></pattern>
       <clipPath id={id('canvas')}><rect width={width} height={height}/></clipPath>
       <clipPath id={id('screen')}><rect x="17" y="17" width="579" height="1120" rx="56"/></clipPath>
-      <clipPath id={id('logo')}><rect x="68" y="61" width="54" height="54" rx="13"/></clipPath>
     </defs>
     <g clipPath={url('canvas')}>
       <rect width={width} height={height} fill={url('bg')}/>
       <rect y="560" width={width} height="730" fill={url('grid')}/>
       {[330, 390, 450, 510].map((radius) => <circle key={radius} cx={index % 2 ? 260 : 806} cy="920" r={radius} fill="none" stroke={accent} strokeWidth="2" strokeOpacity=".21"/>)}
       <path d={index % 2 ? 'M0 928l270-128 237 73 234-184 339-80' : 'M0 1020l245-180 230 65 256-238 349-105'} stroke={accent} strokeOpacity=".52" strokeWidth="3" fill="none"/>
-      <text x="70" y="100" fontSize="34" fontWeight="800" fill={accent}>Q</text>
-      <image href={asset('marca.webp')} x="68" y="61" width="54" height="54" clipPath={url('logo')} preserveAspectRatio="xMidYMid slice"/>
-      <text x="141" y="100" fontSize="38" fontWeight="800" letterSpacing="-1.6" fill="#ffffff">Quitto<tspan fill={accent}>Pay</tspan></text>
-      <text x="1012" y="98" textAnchor="end" fontSize="29" fontWeight="800" letterSpacing="3" fill={accent}>{indexLabel(index)} / 05</text>
-      <path d="M70 159h940" stroke={accent} strokeOpacity=".35" strokeWidth="2"/>
-      <circle cx="79" cy="221" r="8" fill={accent}/>
-      <text x="103" y="230" fontSize="28" fontWeight="800" letterSpacing="5" fill={accent}>{post.label}</text>
-      <text x="64" y="350" fontSize={post.size} fontWeight="800" letterSpacing="-6" fill="white">{post.title[0]}</text>
-      <text x="64" y="462" fontSize={post.size} fontWeight="800" letterSpacing="-6" fill={accent}>{post.title[1]}</text>
-      <text x="70" y="535" fontSize="35" fontWeight="600" fill="#e6f5f4">{post.lines[0]}<tspan x="70" dy="45">{post.lines[1]}</tspan></text>
+      <circle cx="79" cy="141" r="8" fill={accent}/>
+      <text x="103" y="150" fontSize="28" fontWeight="800" letterSpacing="5" fill={accent}>{post.label}</text>
+      <text x="64" y="270" fontSize={post.size} fontWeight="800" letterSpacing="-6" fill="white">{post.title[0]}</text>
+      <text x="64" y="382" fontSize={post.size} fontWeight="800" letterSpacing="-6" fill={accent}>{post.title[1]}</text>
+      <text x="70" y="455" fontSize="35" fontWeight="600" fill="#e6f5f4">{post.lines[0]}<tspan x="70" dy="45">{post.lines[1]}</tspan></text>
       <rect y="1080" width={width} height="270" fill={url('fade')}/>
       <g transform={`translate(624 583) scale(.51) rotate(${post.angle} 306 577)`}>
         <rect x="18" y="24" width="620" height="1154" rx="78" fill="#03101c" opacity=".42"/>
