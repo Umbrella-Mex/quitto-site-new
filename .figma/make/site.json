@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Crie posts modernos e atraentes para o Instagram do Quito, com fundos nas cores da marca para manter uma presença visual consistente.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
