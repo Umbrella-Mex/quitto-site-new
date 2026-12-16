@@ -10,6 +10,11 @@ const posterPalettes = {
   dark: { accent: '#6de5ff', bg: '#132743', glow: '#305c95', ink: '#f5fbfc', copy: '#e6f5f4', footer: '#ffffff', ornament: '#6de5ff', shadow: .66 },
   light: { accent: '#075b77', bg: '#f3f8fc', glow: '#cee7f8', ink: '#112943', copy: '#294863', footer: '#112943', ornament: '#5186ad', shadow: .28 },
 } as const
+const editions = [
+  { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.bg },
+  { id: 'dark', label: 'Fundo escuro', filename: 'escuro', swatch: posterPalettes.dark.bg },
+] as const
+type Edition = (typeof editions)[number]
 
 const analysisPost = { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus', 'gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], feature: 'Análise por categoria', icon: 'chart' } as const
 
@@ -23,7 +28,6 @@ const posts = [
   { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua', 'meta ganhar', 'forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], feature: 'Progresso das metas', icon: 'check' },
   analysisPost,
   { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
-  { ...analysisPost, id: 'analises-claro', name: 'Análises · Fundo claro', screen: analysisPost.id, palette: 'light' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -66,12 +70,11 @@ function Brand({ small = false }: { small?: boolean }) {
   </span>
 }
 
-function Poster({ post }: { post: Post }) {
+function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow, ink, copy, footer, ornament, shadow } = posterPalettes['palette' in post ? post.palette : 'dark']
-  const screen = 'screen' in post ? post.screen : post.id
+  const { accent, bg, glow, ink, copy, footer, ornament, shadow } = posterPalettes[edition]
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
       <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
@@ -105,7 +108,7 @@ function Poster({ post }: { post: Post }) {
       <g clipPath={url('screen')}>
         <rect x="12" y="12" width={screenWidth} height={screenHeight} fill="#192f3e"/>
         <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
-        <image href={`${asset(`${screen}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
+        <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
       </g>
     </g>
     <g transform="translate(68 807)">
@@ -244,6 +247,7 @@ async function zip(files: { filename: string; blob: Blob }[]) {
 }
 
 export default function App() {
+  const [edition, setEdition] = useState<Edition>(editions[0])
   const [active, setActive] = useState<number | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -269,12 +273,12 @@ export default function App() {
     setBusy(item?.id ?? 'all')
     setMessage('')
     try {
-      const filename = (p: Post) => `quittopay-${indexLabel(posts.indexOf(p))}-${p.id}-alta.png`
+      const filename = (p: Post) => `quittopay-${indexLabel(posts.indexOf(p))}-${p.id}-${edition.filename}-alta.png`
       if (item) save(await makePng(item), filename(item))
       else {
         const files: { filename: string; blob: Blob }[] = []
         for (const p of posts) files.push({ filename: filename(p), blob: await makePng(p) })
-        save(await zip(files), 'quittopay-nova-colecao-instagram-alta.zip')
+        save(await zip(files), `quittopay-instagram-fundo-${edition.filename}-alta.zip`)
       }
       setMessage(item ? 'Download do post iniciado.' : 'Download da coleção iniciado.')
     } catch { setMessage('Não foi possível preparar o download. Tente novamente.') }
@@ -285,7 +289,7 @@ export default function App() {
     <header className="border-b border-[#22313b] bg-[#0c151d]">
       <div className="mx-auto flex min-h-[76px] max-w-[1512px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:px-8 xl:px-14">
         <div className="flex items-center gap-4"><Brand/><span className="hidden h-5 w-px bg-[#34444e] sm:block"/><span className="hidden text-sm font-semibold text-[#a9b8c3] sm:block">Estúdio Social</span></div>
-        <button disabled={busy !== null} onClick={() => void download()} className={`${control} bg-mint text-[#07251c] hover:bg-[#88f5c8] disabled:cursor-wait disabled:bg-[#368b71]`}><Icon name="download"/>{busy === 'all' ? 'Preparando…' : 'Baixar coleção'}</button>
+        <button disabled={busy !== null} onClick={() => void download()} className={`${control} bg-mint text-[#07251c] hover:bg-[#88f5c8] disabled:cursor-wait disabled:bg-[#368b71]`}><Icon name="download"/>{busy === 'all' ? 'Preparando…' : `Baixar pacote ${edition.filename}`}</button>
       </div>
     </header>
 
@@ -304,10 +308,13 @@ export default function App() {
           <div><h2 id="collection-heading" className="text-[26px] leading-tight font-extrabold tracking-[-0.04em]">Posts da campanha</h2><p className="mt-1.5 text-sm font-medium text-[#a9b8c3]">{posts.length} artes prontas para o feed</p></div>
           <p className="rounded-lg border border-[#2a3d49] bg-[#101b24] px-3 py-2 text-sm font-bold text-[#c5d1da]">PNG em alta resolução · {exportWidth} × {exportHeight} px</p>
         </div>
+        <div role="group" aria-label="Fundo dos posts" className="mb-6 inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-[#2a3d49] bg-[#101b24] p-1">
+          {editions.map(option => <button key={option.id} type="button" aria-pressed={edition.id === option.id} disabled={busy !== null} onClick={() => setEdition(option)} className={`${control} ${edition.id === option.id ? 'bg-[#273d4b] text-white' : 'text-[#c5d1da] hover:bg-[#1b2d38]'}`}><span aria-hidden="true" className="size-3.5 rounded-full border border-[#7995ab]" style={{ backgroundColor: option.swatch }}/>{option.label}</button>)}
+        </div>
         <div className="grid grid-cols-1 gap-4 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:gap-6">
           {posts.map((item, index) => <article key={item.id} className="min-w-0 rounded-xl border border-[#263946] bg-[#111d27] transition-colors hover:border-[#4c786f]">
             <button type="button" aria-label={`Prévia: ${item.name}. ${item.title.join(' ')}`} aria-haspopup="dialog" className="group relative block w-full overflow-hidden rounded-t-[11px] text-left focus-visible:z-10 focus-visible:outline-mint" onClick={e => { trigger.current = e.currentTarget; setActive(index) }}>
-              <Poster post={item}/>
+              <Poster post={item} edition={edition.id}/>
               <span className="pointer-events-none absolute right-3 bottom-3 grid size-11 translate-y-1 place-items-center rounded-lg border border-[#48635f] bg-[#0b1a20] text-mint opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"><Icon name="expand"/></span>
             </button>
             <div className="flex min-h-[74px] items-center justify-between gap-1 border-t border-[#263946] py-2 pr-2 pl-3.5">
@@ -328,7 +335,7 @@ export default function App() {
     <dialog ref={dialog} aria-labelledby="preview-title" className="fixed m-auto max-h-[92dvh] w-[min(94%,620px)] overflow-auto rounded-2xl border border-[#365156] bg-[#111d27] p-0 text-[#f4f8f8] backdrop:bg-[#05090ddc]" onClose={closePreview} onClick={e => { if (e.target === e.currentTarget) closePreview() }} onKeyDown={e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); changePost(e.key === 'ArrowLeft' ? -1 : 1) } }}>
       {post && active !== null && <div>
         <header className="flex items-center justify-between gap-4 p-4"><div><p className="text-xs font-extrabold tracking-[0.13em] text-[#83d9bd]">POST {indexLabel(active)} DE {indexLabel(posts.length - 1)}</p><h2 id="preview-title" className="mt-0.5 text-xl font-extrabold">{post.name}</h2></div><button type="button" onClick={closePreview} aria-label="Fechar prévia" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]"><Icon name="close"/></button></header>
-        <div className="mx-auto w-full max-w-[min(100%,56dvh)] px-3"><Poster post={post}/></div>
+        <div className="mx-auto w-full max-w-[min(100%,56dvh)] px-3"><Poster post={post} edition={edition.id}/></div>
         <p className="px-4 pt-3 text-sm font-semibold text-[#b9cad4]">{post.title.join(' ')} {post.lines.join(' ')}</p>
         {message && <p role="status" className="px-4 pt-2 text-sm font-bold text-mint">{message}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2 p-4">
