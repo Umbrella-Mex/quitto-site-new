@@ -16,29 +16,29 @@ const editions = [
 ] as const
 type Edition = (typeof editions)[number]
 
-const analysisPost = { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus', 'gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], feature: 'Análise por categoria', icon: 'chart' } as const
+const analysisPost = { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], feature: 'Análise por categoria', icon: 'chart' } as const
 
 const posts = [
-  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], feature: 'Resumo do mês', icon: 'grid' },
-  { id: 'contas', name: 'Contas', label: 'CONTAS A PAGAR', title: ['Vencimentos', 'sempre', 'à vista.'], lines: ['Veja o que já pagou e o que', 'ainda precisa pagar.'], feature: 'Filtros por status', icon: 'check' },
-  { id: 'gastos', name: 'Gastos', label: 'REGISTRO DE GASTOS', title: ['Registre', 'os gastos', 'do dia.'], lines: ['Da farmácia ao transporte,', 'acompanhe suas despesas.'], feature: 'Histórico de despesas', icon: 'wallet' },
-  { id: 'graficos', name: 'Ver o mês', label: 'PANORAMA DO MÊS', title: ['Para onde', 'vai seu', 'dinheiro?'], lines: ['Compare o que entrou com', 'o que você gastou no mês.'], feature: 'Renda e gastos lado a lado', icon: 'chart' },
-  { id: 'faturas', name: 'Faturas', label: 'FATURAS DO CARTÃO', title: ['Entenda', 'melhor', 'sua fatura.'], lines: ['Veja quanto cada categoria', 'representa no total do cartão.'], feature: 'Fatura por categoria', icon: 'wallet' },
-  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], feature: 'Comandos em português', icon: 'mic' },
-  { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua', 'meta ganhar', 'forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], feature: 'Progresso das metas', icon: 'check' },
+  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], feature: 'Resumo do mês', icon: 'grid' },
+  { id: 'contas', name: 'Contas', label: 'CONTAS A PAGAR', title: ['Vencimentos', 'sempre à vista.'], lines: ['Veja o que já pagou e o que', 'ainda precisa pagar.'], feature: 'Filtros por status', icon: 'check' },
+  { id: 'gastos', name: 'Gastos', label: 'REGISTRO DE GASTOS', title: ['Registre os gastos', 'do dia.'], lines: ['Da farmácia ao transporte,', 'acompanhe suas despesas.'], feature: 'Histórico de despesas', icon: 'wallet' },
+  { id: 'graficos', name: 'Ver o mês', label: 'PANORAMA DO MÊS', title: ['Para onde vai', 'seu dinheiro?'], lines: ['Compare o que entrou com', 'o que você gastou no mês.'], feature: 'Renda e gastos lado a lado', icon: 'chart' },
+  { id: 'faturas', name: 'Faturas', label: 'FATURAS DO CARTÃO', title: ['Entenda melhor', 'sua fatura.'], lines: ['Veja quanto cada categoria', 'representa no total do cartão.'], feature: 'Fatura por categoria', icon: 'wallet' },
+  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], feature: 'Comandos em português', icon: 'mic' },
+  { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua meta', 'ganhar forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], feature: 'Progresso das metas', icon: 'check' },
   analysisPost,
-  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
+  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
 ] as const
 
 type Post = (typeof posts)[number]
 const width = 1080
 const height = 1350
-const screenWidth = 416
+const screenWidth = 402
 const screenHeight = screenWidth * 2712 / 1220
 const phoneWidth = screenWidth + 24
 const phoneHeight = screenHeight + 24
-const phoneX = 555
-const phoneY = (height - phoneHeight) / 2
+const phoneX = 580
+const phoneY = 352
 const indexLabel = (index: number) => String(index + 1).padStart(2, '0')
 const control = 'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-4 text-sm font-extrabold transition-colors'
 
@@ -55,6 +55,14 @@ const glyphs: Record<string, React.ReactNode> = {
   right: <path d="m9 18 6-6-6-6"/>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
   arrow: <path d="M4 12h15m-6-6 6 6-6 6"/>,
+}
+
+const featureArt: Record<Post['icon'], React.ReactNode> = {
+  grid: <><rect x="24" y="29" width="126" height="90" rx="14" fill="currentColor" fillOpacity=".16"/><rect x="174" y="29" width="126" height="90" rx="14"/><rect x="24" y="143" width="126" height="90" rx="14"/><rect x="174" y="143" width="126" height="90" rx="14"/><path d="M48 64h42M48 84h71m80-17h75m-75 20h39M52 202l23-19 17 10 31-24m75 39v-25m25 25v-39m25 39v-29m25 29v-46"/></>,
+  check: <><path d="M56 216l75-75 47 29 71-93" strokeDasharray="4 13" opacity=".6"/><rect x="37" y="157" width="63" height="63" rx="15"/><rect x="128" y="103" width="63" height="63" rx="15"/><rect x="220" y="38" width="75" height="75" rx="18" fill="currentColor" fillOpacity=".16"/><path d="m241 75 12 12 23-23"/></>,
+  wallet: <><rect x="29" y="62" width="235" height="147" rx="19"/><rect x="58" y="40" width="236" height="126" rx="18" fill="currentColor" fillOpacity=".16"/><path d="M58 86h236M80 140h65m-91 44h61m122-44h34"/><path d="M199 209h30m-130-13h13" opacity=".55"/></>,
+  chart: <><path d="M30 34v188h270"/><path d="M42 72h258m-258 55h258m-258 52h258" strokeDasharray="4 12" opacity=".42"/><rect x="60" y="155" width="34" height="67" rx="5"/><rect x="122" y="118" width="34" height="104" rx="5"/><rect x="184" y="131" width="34" height="91" rx="5"/><rect x="246" y="69" width="34" height="153" rx="5" fill="currentColor" fillOpacity=".20"/></>,
+  mic: <><rect x="133" y="40" width="59" height="119" rx="29.5" fill="currentColor" fillOpacity=".16"/><path d="M112 121v14a50 50 0 0 0 100 0v-14m-50 65v39m-32 0h64M35 109v32m25-49v65m25-51v38m155-38v38m25-52v65m25-48v32"/></>,
 }
 
 function Icon({ name, size = 18 }: { name: string; size?: number }) {
@@ -82,17 +90,29 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
         <stop stopColor={bg}/><stop offset="1" stopColor={glow}/>
       </linearGradient>
       <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor="#87aec8"/><stop offset=".52" stopColor="#39566d"/><stop offset="1" stopColor="#112236"/></linearGradient>
+      <linearGradient id={id('accent-field')} x1="0%" y1="100%" x2="100%" y2="0%"><stop stopColor={panel}/><stop offset="1" stopColor={glow}/></linearGradient>
+      <pattern id={id('texture')} width="28" height="28" patternUnits="userSpaceOnUse"><path d="M14 10v8m-4-4h8" stroke={ornament} strokeWidth="1.4" strokeOpacity=".32"/></pattern>
       <clipPath id={id('screen')}><rect x="12" y="12" width={screenWidth} height={screenHeight} rx="29"/></clipPath>
       <filter id={id('shadow')} x="-35%" y="-20%" width="170%" height="145%"><feDropShadow dx="0" dy="22" stdDeviation="25" floodColor="#061424" floodOpacity={shadow}/></filter>
     </defs>
     <rect width={width} height={height} fill={url('bg')}/>
-    <path d="M74 389h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
-    <text x="125" y="397" fontSize="23" fontWeight="600" letterSpacing="2.8" fill={accent}>{post.label}</text>
+    <path d="M535 807 1080 509v841H690Z" fill={url('accent-field')}/>
+    <path d="M658 1141 1080 905v445H775Z" fill={url('texture')}/>
+    <path d="M543 821 1080 529M658 1141l422-236" stroke={ornament} strokeOpacity=".30" strokeWidth="2" fill="none"/>
+    <path d="M74 87h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
+    <text x="126" y="95" fontSize="23" fontWeight="600" letterSpacing="3.1" fill={accent}>{post.label}</text>
     {post.title.map((line, lineIndex) => {
       const emphasis = lineIndex === post.title.length - 1
-      return <text key={line} x="70" y={505 + lineIndex * 88} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 82 : 71} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2.4 : -2.9} fill={emphasis ? accent : ink}>{line}</text>
+      return <text key={line} x="68" y={211 + lineIndex * 102} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 99 : 92} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -3.4 : -4.2} fill={emphasis ? accent : ink}>{line}</text>
     })}
-    <text x="74" y="759" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="74" dy="44">{post.lines[1]}</tspan></text>
+    <text x="74" y="439" fontSize="34" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="74" dy="46">{post.lines[1]}</tspan></text>
+    <g transform="translate(74 600)">
+      <rect width="444" height="508" rx="30" fill={panel} stroke={ornament} strokeOpacity=".46" strokeWidth="2"/>
+      <rect x="30" y="30" width="384" height="342" rx="18" fill={url('texture')}/>
+      <svg x="58" y="66" width="328" height="270" viewBox="0 0 324 262" color={accent} fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">{featureArt[post.icon]}</svg>
+      <path d="M32 394h380" stroke={ornament} strokeOpacity=".52" strokeWidth="2"/>
+      <text x="32" y="454" fill={ink} fontSize="30" fontWeight="600">{post.feature}</text>
+    </g>
     <g transform={`translate(${phoneX} ${phoneY})`}>
       <path d="M-2 190v48m0 18v48m${phoneWidth + 4} -88v65" fill="none" stroke="#638098" strokeWidth="5" strokeLinecap="round"/>
       <rect width={phoneWidth} height={phoneHeight} rx="41" fill="#091522" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
@@ -101,11 +121,6 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
         <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
         <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
       </g>
-    </g>
-    <g transform="translate(74 875)">
-      <rect width="46" height="46" rx="13" fill={panel} stroke={ornament} strokeOpacity=".47" strokeWidth="2"/>
-      <svg x="11" y="11" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-      <text x="61" y="31" fill={accent} fontSize="25" fontWeight="600">{post.feature}</text>
     </g>
   </svg>
 }
