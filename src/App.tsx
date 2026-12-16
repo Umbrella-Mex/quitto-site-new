@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import Landing from './Landing'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}campanha/${name}`
 const posterFonts = [
@@ -29,7 +30,7 @@ const posts = [
   analysisPost,
   { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
   { id: 'importacao', name: 'Importação de documentos', label: 'IMPORTAÇÃO', title: ['Importe contas', 'e documentos.'], lines: ['Traga contas, faturas, boletos', 'e comprovantes para o app.'], feature: 'Documentos em um só lugar', icon: 'file', illustration: 'import' },
-  { id: 'privacidade', name: 'Privacidade dos dados', label: 'PRIVACIDADE', title: ['Seus dados', 'no seu aparelho.'], lines: ['Seus dados ficam armazenados', 'somente no seu aparelho.'], feature: 'Armazenamento local', icon: 'shield', illustration: 'privacy' },
+  { id: 'privacidade', name: 'Privacidade dos dados', label: 'PRIVACIDADE', title: ['Seus registros', 'no aparelho.'], lines: ['Contas e comprovantes ficam', 'armazenados no aparelho.'], feature: 'Sem sincronização automática', icon: 'shield', illustration: 'privacy' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -44,7 +45,7 @@ const lightTitleLines: Record<Post['id'], readonly string[]> = {
   analises: ['Saiba onde', 'ajustar seus', 'gastos.'],
   orcamento: ['Planeje', 'melhor', 'seu mês.'],
   importacao: ['Importe', 'contas e', 'documentos.'],
-  privacidade: ['Seus dados', 'no seu', 'aparelho.'],
+  privacidade: ['Seus registros', 'no seu', 'aparelho.'],
 }
 const width = 1080
 const height = 1350
@@ -112,7 +113,7 @@ function PhoneScreen({ post, screenW, screenH }: { post: Post; screenW: number; 
       <rect x="46" y="244" width="318" height="318" rx="39" fill="#173c55" stroke="#426979" strokeWidth="2"/>
       <path d="M79 333v-43h43m166 0h43v43m0 140v43h-43m-166 0H79v-43" fill="none" stroke="#6291ab" strokeWidth="3" strokeLinecap="round"/>
       <svg x="111" y="311" width="188" height="188" viewBox="0 0 24 24" fill="none" stroke="#9ceaff" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">{glyphs.shield}</svg>
-      <text x="205" y="639" textAnchor="middle" fill="#f5fbff" fontSize="30" fontWeight="600">Somente no aparelho</text>
+      <text x="205" y="639" textAnchor="middle" fill="#f5fbff" fontSize="30" fontWeight="600">Registros no aparelho</text>
       <text x="205" y="684" textAnchor="middle" fill="#cbe9fa" fontSize="24">Armazenamento local</text>
     </>}
     <rect x="156" y="857" width="98" height="6" rx="3" fill="#6c889d"/>
@@ -334,6 +335,10 @@ async function zip(files: { filename: string; blob: Blob }[]) {
 }
 
 export default function App() {
+  return new URLSearchParams(window.location.search).get('view') === 'estudio' ? <SocialStudio/> : <Landing/>
+}
+
+function SocialStudio() {
   const [edition, setEdition] = useState<Edition>(editions[0])
   const [active, setActive] = useState<number | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
@@ -375,7 +380,7 @@ export default function App() {
   return <div className="flex min-h-screen flex-col">
     <header className="border-b border-[#22313b] bg-[#0c151d]">
       <div className="mx-auto flex min-h-[76px] max-w-[1512px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:px-8 xl:px-14">
-        <div className="flex items-center gap-4"><Brand/><span className="hidden h-5 w-px bg-[#34444e] sm:block"/><span className="hidden text-sm font-semibold text-[#a9b8c3] sm:block">Estúdio Social</span></div>
+        <div className="flex items-center gap-4"><a href={import.meta.env.BASE_URL} aria-label="Voltar ao site do QuittoPay" className="inline-flex min-h-11 items-center rounded-md"><Brand/></a><span className="hidden h-5 w-px bg-[#34444e] sm:block"/><span className="hidden text-sm font-semibold text-[#a9b8c3] sm:block">Estúdio Social</span></div>
         <button disabled={busy !== null} onClick={() => void download()} className={`${control} bg-mint text-[#07251c] hover:bg-[#88f5c8] disabled:cursor-wait disabled:bg-[#368b71]`}><Icon name="download"/>{busy === 'all' ? 'Preparando…' : `Baixar pacote ${edition.filename}`}</button>
       </div>
     </header>
