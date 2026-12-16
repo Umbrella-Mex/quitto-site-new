@@ -4,6 +4,7 @@ const base = import.meta.env.BASE_URL
 const play = 'https://play.google.com/store/apps/details?id=com.quitto.pay'
 const policy = 'https://quittopay.com.br/privacy-policy.html'
 const terms = 'https://quittopay.com.br/terms.html'
+const instagram = 'https://www.instagram.com/quittopay'
 const wrap = 'mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-12'
 const glyph = {
   arrow: <path d="M4 12h15m-6-6 6 6-6 6"/>,
@@ -12,6 +13,10 @@ const glyph = {
   shield: <path d="M12 22s7-3 7-10V6l-7-4-7 4v6c0 7 7 10 7 10Zm-3-10 2 2 4-4"/>,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8h3"/></>,
   external: <path d="M13 5h6v6m0-6-8 8m6 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/>,
+  instagram: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></>,
+  card: <><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></>,
+  voice: <><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></>,
+  backup: <><path d="M4 8h16v12H4zM3 4h18v4H3zM9 13h6"/></>,
 } as const
 
 function Icon({ name, size = 20 }: { name: keyof typeof glyph; size?: number }) {
@@ -21,12 +26,12 @@ function Icon({ name, size = 20 }: { name: keyof typeof glyph; size?: number }) 
 function Logo() {
   return <a href={base} aria-label="QuittoPay, início" className="inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg">
     <img src={`${base}site/marca-transparente.webp`} width="39" height="39" alt="" className="size-[39px] object-contain"/>
-    <span className="font-sans text-[23px] leading-none font-extrabold tracking-[-.065em]">Quitto<span className="text-campaign-accent">Pay</span></span>
+    <span className="font-sans text-[23px] leading-none font-extrabold tracking-[-.065em]">Quitto<span className="text-[#87eadd]">Pay</span></span>
   </a>
 }
 
 function PlayLink() {
-  return <a href={play} className="inline-flex min-h-[56px] items-center gap-3 rounded-xl bg-[#102740] px-4 py-2.5 text-white transition-colors hover:bg-[#1d425c]">
+  return <a href={play} className="inline-flex min-h-[56px] items-center gap-3 rounded-xl border border-[#55718b] bg-[#0a1725] px-4 py-2.5 text-white transition-colors hover:bg-[#21405a]">
     <svg aria-hidden="true" width="27" height="28" viewBox="0 0 24 24">
       <path fill="#4fc3f7" d="M3.4 2.2C3.1 2.5 3 2.9 3 3.4v17.2c0 .5.1.9.4 1.2L13.6 12 3.4 2.2Z"/>
       <path fill="#32d781" d="M3.4 2.2c.4-.4 1.1-.5 1.8-.1l11.9 6.7-3.5 3.2L3.4 2.2Z"/>
@@ -40,9 +45,9 @@ function PlayLink() {
 function DownloadQr() {
   const [failed, setFailed] = useState(false)
   if (failed) return null
-  return <figure className="hidden items-center gap-3 border-l border-[#dce6ed] pl-5 sm:flex">
+  return <figure className="hidden items-center gap-3 border-l border-[#3e5670] pl-5 sm:flex">
     <a href={play} aria-label="Abrir QuittoPay no Google Play" className="grid shrink-0 place-items-center rounded-lg border border-[#dce6ed] bg-white p-1"><img src={`${base}site/google-play-qr.svg`} alt="" width="88" height="88" onError={() => setFailed(true)} className="size-[88px]"/></a>
-    <figcaption className="max-w-[100px] text-sm leading-5 text-campaign-copy">Escaneie com a câmera do celular</figcaption>
+    <figcaption className="max-w-[100px] text-sm leading-5 text-[#c3d1df]">Escaneie com a câmera do celular</figcaption>
   </figure>
 }
 
@@ -56,52 +61,55 @@ function Phone() {
 }
 
 const features = [
-  { name: 'Contas e vencimentos', icon: 'calendar', copy: 'Veja as contas que já pagou e as que ainda vão vencer.', screen: 'contas' },
-  { name: 'Importação de documentos', icon: 'file', copy: 'Importe contas, faturas, boletos e comprovantes.' },
-  { name: 'Gráficos de gastos', icon: 'chart', copy: 'Compare renda e despesas e veja os gastos por categoria.', screen: 'graficos' },
+  { name: 'Contas e lembretes', icon: 'calendar', copy: 'Cadastre contas manualmente ou importe contas e boletos. Configure lembretes para não perder os vencimentos.', screen: 'contas' },
+  { name: 'Faturas de cartão', icon: 'card', copy: 'Importe faturas do cartão, categorize as compras e analise os gastos de cada fatura.' },
+  { name: 'Controle de gastos', icon: 'chart', copy: 'Registre despesas pessoais e veja nos gráficos para onde vai seu dinheiro.', screen: 'graficos' },
+  { name: 'Assistente de voz', icon: 'voice', copy: 'Faça lançamentos por voz e use comandos compatíveis com o app.' },
+  { name: 'Comprovantes', icon: 'file', copy: 'Importe comprovantes para organizar seus registros e exporte os arquivos quando precisar.' },
+  { name: 'Backup', icon: 'backup', copy: 'Crie uma cópia dos seus registros e restaure o backup quando precisar.' },
 ] as const
 
 export default function Landing() {
-  return <div id="inicio" className="min-h-screen bg-white font-campaign text-campaign-ink">
-    <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-white focus:p-3">Ir para o conteúdo</a>
-    <header className="relative z-10 border-b border-[#dce8ef] bg-white">
+  return <div id="inicio" className="min-h-screen bg-[#101f30] font-campaign text-[#f2f7fc]">
+    <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-white focus:p-3 focus:text-[#10243a]">Ir para o conteúdo</a>
+    <header className="relative z-10 border-b border-[#2d4359] bg-[#0e1c2c]">
       <div className={`${wrap} flex min-h-[72px] flex-wrap items-center justify-between gap-x-3 gap-y-0 py-2 sm:py-3`}>
         <Logo/>
-        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 text-sm font-semibold text-campaign-copy sm:gap-x-7">
-          <a href="#recursos" className="inline-flex min-h-11 items-center rounded-md hover:text-campaign-accent">Recursos</a>
-          <a href="#privacidade" className="inline-flex min-h-11 items-center rounded-md hover:text-campaign-accent">Privacidade</a>
+        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 text-sm font-semibold text-[#c3d1df] sm:gap-x-7">
+          <a href="#recursos" className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Recursos</a>
+          <a href="#privacidade" className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Privacidade</a>
         </nav>
       </div>
     </header>
 
     <main id="conteudo">
-      <section aria-labelledby="hero-title">
+      <section aria-labelledby="hero-title" className="bg-[radial-gradient(ellipse_at_76%_50%,#25425a,#101f30_68%)]">
         <div className={`${wrap} grid items-center gap-8 pt-11 pb-9 md:grid-cols-[1.1fr_.9fr] md:gap-8 md:py-12 lg:gap-16`}>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-campaign-accent">Controle financeiro para Android</p>
-            <h1 id="hero-title" className="mt-4 max-w-[590px] font-sans text-[clamp(2.4rem,5.3vw,4.65rem)] leading-[1.05] font-extrabold tracking-[-.065em]">Suas contas <em className="block font-editorial font-[560] tracking-[-.055em] text-campaign-accent">em ordem.</em></h1>
-            <p className="mt-5 max-w-[440px] text-base leading-7 text-campaign-copy sm:text-lg sm:leading-8">Acompanhe vencimentos e gastos. Importe contas, faturas, boletos e comprovantes em um só lugar.</p>
+            <p className="text-sm font-semibold text-[#87eadd]">Controle financeiro para Android</p>
+            <h1 id="hero-title" className="mt-4 max-w-[590px] font-sans text-[clamp(2.4rem,5.3vw,4.65rem)] leading-[1.05] font-extrabold tracking-[-.065em]">Suas contas <em className="block font-editorial font-[560] tracking-[-.055em] text-[#87eadd]">em ordem.</em></h1>
+            <p className="mt-5 max-w-[460px] text-base leading-7 text-[#d4dfeb] sm:text-lg sm:leading-8">Organize contas e faturas, acompanhe seus gastos e receba lembretes antes do vencimento. Tudo sem planilha do Excel.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <PlayLink/>
               <DownloadQr/>
             </div>
-            <p className="mt-4 text-sm leading-6 text-campaign-copy">Grátis para Android. O app não movimenta dinheiro.</p>
+            <p className="mt-4 text-sm leading-6 text-[#c3d1df]">Grátis para Android · Acesso com sua conta Google</p>
           </div>
           <figure className="flex w-full flex-col items-center px-5 pt-6 pb-4">
             <Phone/>
-            <figcaption className="mt-3 text-center text-sm text-campaign-copy">Visão geral do app · Dados demonstrativos</figcaption>
+            <figcaption className="mt-3 text-center text-sm text-[#c3d1df]">Visão geral do app · Dados demonstrativos</figcaption>
           </figure>
         </div>
       </section>
 
       <section id="recursos" aria-labelledby="features-title" className={`${wrap} scroll-mt-6`}>
-        <div className="border-t border-[#dce6ed] py-8 sm:py-10">
+        <div className="border-t border-[#334b61] py-8 sm:py-10">
           <h2 id="features-title" className="text-2xl font-semibold tracking-tight">O que você pode fazer</h2>
-          <ul className="mt-5 grid gap-x-9 gap-y-5 md:grid-cols-3">
+          <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(item => <li key={item.name} className="flex min-w-0 items-start gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#ecf5fa] text-campaign-accent"><Icon name={item.icon} size={18}/></span>
-              <div><h3 className="text-base leading-6 font-semibold">{item.name}</h3><p className="mt-1 text-sm leading-6 text-campaign-copy">{item.copy}</p>
-                {'screen' in item && <a href={`${base}site/${item.screen}.webp`} target="_blank" rel="noopener" aria-label={`Ver tela de ${item.name.toLowerCase()} em nova aba`} className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-campaign-accent hover:underline">Ver tela <Icon name="external" size={15}/></a>}
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#213b50] text-[#87eadd]"><Icon name={item.icon} size={18}/></span>
+              <div><h3 className="text-base leading-6 font-semibold">{item.name}</h3><p className="mt-1 text-sm leading-6 text-[#c3d1df]">{item.copy}</p>
+                {'screen' in item && <a href={`${base}site/${item.screen}.webp`} target="_blank" rel="noopener" aria-label={`Ver tela de ${item.name.toLowerCase()} em nova aba`} className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-[#87eadd] hover:underline">Ver tela <Icon name="external" size={15}/></a>}
               </div>
             </li>)}
           </ul>
@@ -109,22 +117,24 @@ export default function Landing() {
       </section>
 
       <section id="privacidade" aria-labelledby="privacy-title" className={`${wrap} scroll-mt-6 pb-9 sm:pb-12`}>
-        <div className="flex items-start gap-3 rounded-2xl bg-[#f2f7fa] p-4 sm:gap-4 sm:p-6">
-          <span className="mt-1 shrink-0 text-campaign-accent"><Icon name="shield" size={23}/></span>
+        <div className="flex items-start gap-3 rounded-2xl border border-[#3b536a] bg-[#182d42] p-4 sm:gap-4 sm:p-6">
+          <span className="mt-1 shrink-0 text-[#87eadd]"><Icon name="shield" size={23}/></span>
           <div><h2 id="privacy-title" className="text-lg font-semibold">Seus registros ficam no aparelho</h2>
-            <p className="mt-1 max-w-[670px] text-sm leading-6 text-campaign-copy">Contas e comprovantes não são sincronizados automaticamente com a nuvem do QuittoPay.</p>
-            <a href={policy} className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-campaign-accent hover:underline">Como seus dados são tratados <Icon name="arrow" size={16}/></a></div>
+            <p className="mt-1 max-w-[750px] text-sm leading-6 text-[#c3d1df]">O login com Google facilita o acesso. Seus registros financeiros e arquivos ficam no aparelho, sem sincronização automática com a nuvem do QuittoPay. Você decide quando exportar ou compartilhar um arquivo ou backup.</p>
+            <p className="mt-2 text-sm leading-6 text-[#c3d1df]">O QuittoPay é um app de controle financeiro pessoal. Não é um banco, não movimenta dinheiro e não se conecta ao Open Finance.</p>
+            <a href={policy} className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold text-[#87eadd] hover:underline">Como seus dados são tratados <Icon name="arrow" size={16}/></a></div>
         </div>
       </section>
     </main>
 
-    <footer className="border-t border-[#ddebed] bg-[#f7fbfc]">
+    <footer className="border-t border-[#2d4359] bg-[#0e1c2c]">
       <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5`}>
         <Logo/>
-        <nav aria-label="Links do rodapé" className="flex flex-wrap gap-x-5 text-sm font-bold text-[#405e6b]">
-          <a href={policy} className="inline-flex min-h-11 items-center hover:text-campaign-accent">Política de Privacidade</a>
-          <a href={terms} className="inline-flex min-h-11 items-center hover:text-campaign-accent">Termos de Uso</a>
-          <a href={`${base}?view=estudio`} className="inline-flex min-h-11 items-center hover:text-campaign-accent">Estúdio Social</a>
+        <nav aria-label="Links do rodapé" className="flex flex-wrap gap-x-5 text-sm font-semibold text-[#c3d1df]">
+          <a href={instagram} className="inline-flex min-h-11 items-center gap-2 rounded-md hover:text-[#87eadd]"><Icon name="instagram" size={18}/> @quittopay</a>
+          <a href={policy} className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Política de Privacidade</a>
+          <a href={terms} className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Termos de Uso</a>
+          <a href={`${base}?view=estudio`} className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Estúdio Social</a>
         </nav>
       </div>
     </footer>
