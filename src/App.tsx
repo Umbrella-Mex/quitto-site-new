@@ -6,17 +6,18 @@ const posterFonts = [
   { family: 'Fraunces', file: 'fraunces-italic.woff2', style: 'italic', weight: '500 700' },
   { family: 'IBM Plex Sans', file: 'ibm-plex-sans.woff2', style: 'normal', weight: '400 700' },
 ] as const
+const posterPalette = { accent: '#6de5ff', bg: '#132743', glow: '#305c95' } as const
 
 const posts = [
-  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', feature: 'Resumo do mês', icon: 'grid' },
-  { id: 'contas', name: 'Contas', label: 'CONTAS A PAGAR', title: ['Vencimentos', 'sempre', 'à vista.'], lines: ['Veja o que já pagou e o que', 'ainda precisa pagar.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', feature: 'Filtros por status', icon: 'check' },
-  { id: 'gastos', name: 'Gastos', label: 'REGISTRO DE GASTOS', title: ['Registre', 'os gastos', 'do dia.'], lines: ['Da farmácia ao transporte,', 'acompanhe suas despesas.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', feature: 'Histórico de despesas', icon: 'wallet' },
-  { id: 'graficos', name: 'Ver o mês', label: 'PANORAMA DO MÊS', title: ['Para onde', 'vai seu', 'dinheiro?'], lines: ['Compare o que entrou com', 'o que você gastou no mês.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', feature: 'Renda e gastos lado a lado', icon: 'chart' },
-  { id: 'faturas', name: 'Faturas', label: 'FATURAS DO CARTÃO', title: ['Entenda', 'melhor', 'sua fatura.'], lines: ['Veja quanto cada categoria', 'representa no total do cartão.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', feature: 'Fatura por categoria', icon: 'wallet' },
-  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', feature: 'Comandos em português', icon: 'mic' },
-  { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua', 'meta ganhar', 'forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', feature: 'Progresso das metas', icon: 'check' },
-  { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus', 'gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', feature: 'Análise por categoria', icon: 'chart' },
-  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', feature: 'Limites por categoria', icon: 'wallet' },
+  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], feature: 'Resumo do mês', icon: 'grid' },
+  { id: 'contas', name: 'Contas', label: 'CONTAS A PAGAR', title: ['Vencimentos', 'sempre', 'à vista.'], lines: ['Veja o que já pagou e o que', 'ainda precisa pagar.'], feature: 'Filtros por status', icon: 'check' },
+  { id: 'gastos', name: 'Gastos', label: 'REGISTRO DE GASTOS', title: ['Registre', 'os gastos', 'do dia.'], lines: ['Da farmácia ao transporte,', 'acompanhe suas despesas.'], feature: 'Histórico de despesas', icon: 'wallet' },
+  { id: 'graficos', name: 'Ver o mês', label: 'PANORAMA DO MÊS', title: ['Para onde', 'vai seu', 'dinheiro?'], lines: ['Compare o que entrou com', 'o que você gastou no mês.'], feature: 'Renda e gastos lado a lado', icon: 'chart' },
+  { id: 'faturas', name: 'Faturas', label: 'FATURAS DO CARTÃO', title: ['Entenda', 'melhor', 'sua fatura.'], lines: ['Veja quanto cada categoria', 'representa no total do cartão.'], feature: 'Fatura por categoria', icon: 'wallet' },
+  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], feature: 'Comandos em português', icon: 'mic' },
+  { id: 'metas', name: 'Metas', label: 'METAS FINANCEIRAS', title: ['Veja sua', 'meta ganhar', 'forma.'], lines: ['Confira quanto já guardou', 'e quanto falta para chegar lá.'], feature: 'Progresso das metas', icon: 'check' },
+  { id: 'analises', name: 'Análises', label: 'ANÁLISE FINANCEIRA', title: ['Saiba onde', 'ajustar seus', 'gastos.'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], feature: 'Análise por categoria', icon: 'chart' },
+  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], feature: 'Limites por categoria', icon: 'wallet' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -63,7 +64,7 @@ function Poster({ post }: { post: Post }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow } = post
+  const { accent, bg, glow } = posterPalette
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
       <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
