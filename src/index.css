@@ -31,6 +31,12 @@
 
 @theme {
   --font-sans: 'Manrope', Arial, sans-serif;
+  --font-editorial: 'Fraunces', Georgia, serif;
+  --font-campaign: 'IBM Plex Sans', Arial, sans-serif;
+  --color-campaign-ink: #112943;
+  --color-campaign-accent: #075b77;
+  --color-campaign-copy: #294863;
+  --color-campaign-mist: #f3f8fc;
   --color-studio: #0a1118;
   --color-mint: #50e9aa;
 }
