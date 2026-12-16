@@ -7,8 +7,8 @@ const posterFonts = [
   { family: 'IBM Plex Sans', file: 'ibm-plex-sans.woff2', style: 'normal', weight: '400 700' },
 ] as const
 const posterPalettes = {
-  dark: { accent: '#83eaff', bg: '#10233f', glow: '#244a7c', ink: '#f5fbfc', copy: '#d9e9f6', ornament: '#92c4e9', panel: '#172f55', button: '#9beeff', buttonInk: '#10233f', shadow: .55 },
-  light: { accent: '#075672', bg: '#f5faff', glow: '#dcecf9', ink: '#102a45', copy: '#294961', ornament: '#41759f', panel: '#d6e7f8', button: '#133756', buttonInk: '#f5fbfc', shadow: .22 },
+  dark: { accent: '#83eaff', bg: '#10233f', glow: '#244a7c', ink: '#f5fbfc', copy: '#d9e9f6', ornament: '#92c4e9', panel: '#172f55', shadow: .55 },
+  light: { accent: '#075672', bg: '#f5faff', glow: '#dcecf9', ink: '#102a45', copy: '#294961', ornament: '#41759f', panel: '#d6e7f8', shadow: .22 },
 } as const
 const editions = [
   { id: 'light', label: 'Fundo claro', filename: 'claro', swatch: posterPalettes.light.bg },
@@ -38,7 +38,7 @@ const screenHeight = screenWidth * 2712 / 1220
 const phoneWidth = screenWidth + 24
 const phoneHeight = screenHeight + 24
 const phoneX = 555
-const phoneY = 167
+const phoneY = (height - phoneHeight) / 2
 const indexLabel = (index: number) => String(index + 1).padStart(2, '0')
 const control = 'inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-4 text-sm font-extrabold transition-colors'
 
@@ -55,7 +55,6 @@ const glyphs: Record<string, React.ReactNode> = {
   right: <path d="m9 18 6-6-6-6"/>,
   close: <path d="m6 6 12 12M18 6 6 18"/>,
   arrow: <path d="M4 12h15m-6-6 6 6-6 6"/>,
-  play: <path d="m5 3 15 9-15 9V3Zm0 0 10 13m-10 5L15 8"/>,
 }
 
 function Icon({ name, size = 18 }: { name: string; size?: number }) {
@@ -76,35 +75,24 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
   const key = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
-  const { accent, bg, glow, ink, copy, ornament, panel, button, buttonInk, shadow } = posterPalettes[edition]
+  const { accent, bg, glow, ink, copy, ornament, panel, shadow } = posterPalettes[edition]
   return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
-      <radialGradient id={id('bg')} cx="89%" cy="53%" r="83%">
-        <stop stopColor={glow}/><stop offset="1" stopColor={bg}/>
-      </radialGradient>
-      <linearGradient id={id('panel')} x1="0" x2="0" y1="0" y2="1">
-        <stop stopColor={panel}/><stop offset="1" stopColor={panel} stopOpacity=".38"/>
+      <linearGradient id={id('bg')} x1="0%" y1="15%" x2="100%" y2="85%">
+        <stop stopColor={bg}/><stop offset="1" stopColor={glow}/>
       </linearGradient>
       <linearGradient id={id('edge')} x2="1" y2="1"><stop stopColor="#87aec8"/><stop offset=".52" stopColor="#39566d"/><stop offset="1" stopColor="#112236"/></linearGradient>
-      <pattern id={id('grid')} width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.8" fill={ornament} fillOpacity=".32"/></pattern>
-      <clipPath id={id('panel-clip')}><rect x="517" y="105" width="491" height="1065" rx="245.5"/></clipPath>
       <clipPath id={id('screen')}><rect x="12" y="12" width={screenWidth} height={screenHeight} rx="29"/></clipPath>
       <filter id={id('shadow')} x="-35%" y="-20%" width="170%" height="145%"><feDropShadow dx="0" dy="22" stdDeviation="25" floodColor="#061424" floodOpacity={shadow}/></filter>
     </defs>
     <rect width={width} height={height} fill={url('bg')}/>
-    <g clipPath={url('panel-clip')}>
-      <rect x="517" y="105" width="491" height="1065" fill={url('panel')}/>
-      <rect x="504" y="105" width="516" height="1065" fill={url('grid')}/>
-    </g>
-    <rect x="517" y="105" width="491" height="1065" rx="245.5" fill="none" stroke={ornament} strokeWidth="2" strokeOpacity=".30"/>
-    <path d="M735 140h61m-30-11v22M741 1146h52" stroke={ornament} strokeWidth="2.5" strokeLinecap="round" strokeOpacity=".68"/>
-    <path d="M74 300h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
-    <text x="125" y="308" fontSize="23" fontWeight="600" letterSpacing="2.8" fill={accent}>{post.label}</text>
+    <path d="M74 389h36" stroke={accent} strokeWidth="4" strokeLinecap="round"/>
+    <text x="125" y="397" fontSize="23" fontWeight="600" letterSpacing="2.8" fill={accent}>{post.label}</text>
     {post.title.map((line, lineIndex) => {
       const emphasis = lineIndex === post.title.length - 1
-      return <text key={line} x="70" y={416 + lineIndex * 88} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 82 : 71} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2.4 : -2.9} fill={emphasis ? accent : ink}>{line}</text>
+      return <text key={line} x="70" y={505 + lineIndex * 88} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 82 : 71} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2.4 : -2.9} fill={emphasis ? accent : ink}>{line}</text>
     })}
-    <text x="74" y="670" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="74" dy="44">{post.lines[1]}</tspan></text>
+    <text x="74" y="759" fontSize="32" fontWeight="400" fill={copy}>{post.lines[0]}<tspan x="74" dy="44">{post.lines[1]}</tspan></text>
     <g transform={`translate(${phoneX} ${phoneY})`}>
       <path d="M-2 190v48m0 18v48m${phoneWidth + 4} -88v65" fill="none" stroke="#638098" strokeWidth="5" strokeLinecap="round"/>
       <rect width={phoneWidth} height={phoneHeight} rx="41" fill="#091522" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
@@ -114,16 +102,11 @@ function Poster({ post, edition }: { post: Post; edition: Edition['id'] }) {
         <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
       </g>
     </g>
-    <g transform="translate(74 786)">
+    <g transform="translate(74 875)">
       <rect width="46" height="46" rx="13" fill={panel} stroke={ornament} strokeOpacity=".47" strokeWidth="2"/>
       <svg x="11" y="11" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
       <text x="61" y="31" fill={accent} fontSize="25" fontWeight="600">{post.feature}</text>
     </g>
-    <path d="M74 1198h932" stroke={ornament} strokeOpacity=".42" strokeWidth="2"/>
-    <rect x="74" y="1224" width="371" height="68" rx="34" fill={button}/>
-    <svg x="96" y="1242" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke={buttonInk} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg>
-    <text x="142" y="1268" fontSize="29" fontWeight="600" fill={buttonInk}>Baixe na Play Store</text>
-    <text x="1006" y="1267" textAnchor="end" fontSize="25" fontWeight="500" fill={copy}>Grátis para Android</text>
   </svg>
 }
 
