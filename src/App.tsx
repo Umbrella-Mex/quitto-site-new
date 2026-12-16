@@ -3,11 +3,11 @@ import { useEffect, useId, useRef, useState } from 'react'
 const asset = (name: string) => `${import.meta.env.BASE_URL}campanha/${name}`
 
 const posts = [
-  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas contas,', 'no lugar', 'certo.'], description: 'Contas, gastos, metas e listas em um só app.', lines: ['Contas, gastos, metas', 'e listas em um só app.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', chip: 'Contas, gastos e metas', icon: 'grid' },
-  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Seu mês,', 'sob', 'controle.'], description: 'Saiba o que entra, o que sai e quanto sobra.', lines: ['Saiba o que entra, o que', 'sai e quanto sobra.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', chip: 'Saldo do mês', icon: 'wallet' },
-  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre', 'à vista.'], description: 'Veja o que já foi pago e o que ainda está pendente.', lines: ['Veja o que já foi pago', 'e o que ainda está pendente.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', chip: 'Vencimentos à vista', icon: 'check' },
-  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde', 'vai seu', 'dinheiro?'], description: 'Compare renda e gastos e entenda seus hábitos.', lines: ['Compare renda e gastos', 'e entenda seus hábitos.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', chip: 'Renda × gastos', icon: 'chart' },
-  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Você fala.', 'O app', 'registra.'], description: 'Registre gastos e consulte contas com a sua voz.', lines: ['Registre gastos e consulte', 'contas com a sua voz.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', chip: 'Comandos em português', icon: 'mic' },
+  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', feature: 'Resumo do mês', icon: 'grid' },
+  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Planeje', 'melhor', 'seu mês.'], lines: ['Compare o que entra e sai', 'antes de definir seus limites.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', feature: 'Limites por categoria', icon: 'wallet' },
+  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre', 'à vista.'], lines: ['Veja o que já pagou e o que', 'ainda precisa pagar.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', feature: 'Filtros por status', icon: 'check' },
+  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde', 'vai seu', 'dinheiro?'], lines: ['Descubra quais categorias', 'pesam mais no orçamento.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', feature: 'Renda e gastos lado a lado', icon: 'chart' },
+  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Registre', 'gastos', 'por voz.'], lines: ['Diga o valor e onde gastou.', 'O app anota para você.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', feature: 'Comandos em português', icon: 'mic' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -72,7 +72,7 @@ function Poster({ post, index }: { post: Post; index: number }) {
       <circle cx="76" cy="309" r="7" fill={accent}/>
       <text x="96" y="317" fontSize="25" fontWeight="800" letterSpacing="3" fill={accent}>{post.label}</text>
       {post.title.map((line, lineIndex) => <text key={line} x="64" y={419 + lineIndex * 86} fontSize="75" fontWeight="800" letterSpacing="-4" fill={lineIndex === 0 ? 'white' : accent}>{line}</text>)}
-      <text x="70" y="668" fontSize="29" fontWeight="600" fill="#e6f5f4">{post.lines[0]}<tspan x="70" dy="37">{post.lines[1]}</tspan></text>
+      <text x="68" y="668" fontSize="30" fontWeight="500" fill="#e6f5f4">{post.lines[0]}<tspan x="68" dy="42">{post.lines[1]}</tspan></text>
       <rect y="1080" width={width} height="270" fill={url('fade')}/>
       <g transform="translate(522 218) scale(.8) rotate(-3 306 577)">
         <rect x="18" y="24" width="620" height="1154" rx="78" fill="#03101c" opacity=".42"/>
@@ -86,12 +86,11 @@ function Poster({ post, index }: { post: Post; index: number }) {
           <image href={asset(`${post.id}.webp`)} x="17" y="17" width="579" height="1120" preserveAspectRatio="none"/>
         </g>
       </g>
-      <g transform="translate(68 817)">
-        <rect x="0" y="6" width="412" height="86" rx="22" fill="#020c13" opacity=".35"/>
-        <rect width="412" height="86" rx="22" fill={bg} stroke={accent} strokeWidth="2"/>
-        <rect x="16" y="16" width="54" height="54" rx="15" fill={accent}/>
-        <svg x="29" y="29" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={bg} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-        <text x="88" y="52" fill="#ffffff" fontSize="25" fontWeight="800">{post.chip}</text>
+      <g transform="translate(68 807)">
+        <path d="M0 0h365" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
+        <rect x="0" y="23" width="48" height="48" rx="12" fill={bg} stroke={accent} strokeWidth="2"/>
+        <svg x="12" y="35" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
+        <text x="64" y="55" fill={accent} fontSize="24" fontWeight="700">{post.feature}</text>
       </g>
       <path d="M70 1209h940" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
       <g color={accent}><svg x="69" y="1242" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg></g>
@@ -302,7 +301,7 @@ export default function App() {
       {post && active !== null && <div>
         <header className="flex items-center justify-between gap-4 p-4"><div><p className="text-xs font-extrabold tracking-[0.13em] text-[#83d9bd]">POST {indexLabel(active)} DE 05</p><h2 id="preview-title" className="mt-0.5 text-xl font-extrabold">{post.name}</h2></div><button type="button" onClick={closePreview} aria-label="Fechar prévia" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]"><Icon name="close"/></button></header>
         <div className="mx-auto w-full max-w-[min(100%,56dvh)] px-3"><Poster post={post} index={active}/></div>
-        <p className="px-4 pt-3 text-sm font-semibold text-[#b9cad4]">{post.title.join(' ')} {post.description}</p>
+        <p className="px-4 pt-3 text-sm font-semibold text-[#b9cad4]">{post.title.join(' ')} {post.lines.join(' ')}</p>
         {message && <p role="status" className="px-4 pt-2 text-sm font-bold text-mint">{message}</p>}
         <div className="flex flex-wrap items-center justify-between gap-2 p-4">
           <div className="flex gap-2"><button aria-label="Post anterior" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]" onClick={() => changePost(-1)}><Icon name="left"/></button><button aria-label="Próximo post" className="grid size-11 place-items-center rounded-lg border border-[#36505d] hover:bg-[#243b47]" onClick={() => changePost(1)}><Icon name="right"/></button></div>
