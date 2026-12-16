@@ -1,6 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}campanha/${name}`
+const posterFonts = [
+  { family: 'Fraunces', file: 'fraunces.woff2', style: 'normal', weight: '600 750' },
+  { family: 'Fraunces', file: 'fraunces-italic.woff2', style: 'italic', weight: '500 700' },
+  { family: 'IBM Plex Sans', file: 'ibm-plex-sans.woff2', style: 'normal', weight: '400 700' },
+] as const
 
 const posts = [
   { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas finanças', 'em um só', 'lugar.'], lines: ['Acompanhe o saldo do mês', 'e veja o que vem pela frente.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', feature: 'Resumo do mês', icon: 'grid' },
@@ -59,7 +64,7 @@ function Poster({ post }: { post: Post }) {
   const id = (suffix: string) => `${key}-${suffix}`
   const url = (suffix: string) => `url(#${id(suffix)})`
   const { accent, bg, glow } = post
-  return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="Manrope, Arial, sans-serif">
+  return <svg data-poster={post.id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" aria-hidden="true" fontFamily="'IBM Plex Sans', Arial, sans-serif">
     <defs>
       <radialGradient id={id('bg')} cx="78%" cy="76%" r="80%">
         <stop stopColor={glow}/><stop offset="1" stopColor={bg}/>
@@ -81,14 +86,17 @@ function Poster({ post }: { post: Post }) {
       <rect y="1080" width={width} height="270" fill={url('fade')}/>
     </g>
     <circle cx="76" cy="309" r="7" fill={accent}/>
-    <text x="96" y="317" fontSize="25" fontWeight="800" letterSpacing="3" fill={accent}>{post.label}</text>
-    {post.title.map((line, lineIndex) => <text key={line} x="64" y={419 + lineIndex * 86} fontSize="75" fontWeight="800" letterSpacing="-4" fill={lineIndex === 0 ? '#f5fbfc' : accent}>{line}</text>)}
-    <text x="68" y="668" fontSize="30" fontWeight="500" fill="#e6f5f4">{post.lines[0]}<tspan x="68" dy="42">{post.lines[1]}</tspan></text>
+    <text x="96" y="317" fontSize="23" fontWeight="600" letterSpacing="3.6" fill={accent}>{post.label}</text>
+    {post.title.map((line, lineIndex) => {
+      const emphasis = lineIndex === post.title.length - 1
+      return <text key={line} x="64" y={419 + lineIndex * 85} fontFamily="Fraunces, Georgia, serif" fontSize={emphasis ? 78 : 72} fontStyle={emphasis ? 'italic' : 'normal'} fontWeight={emphasis ? 560 : 640} letterSpacing={emphasis ? -2 : -2.7} fill={emphasis ? accent : '#f5fbfc'}>{line}</text>
+    })}
+    <text x="68" y="668" fontSize="32" fontWeight="400" fill="#e6f5f4">{post.lines[0]}<tspan x="68" dy="43">{post.lines[1]}</tspan></text>
     <g transform={`translate(555 218) rotate(-3 ${phoneWidth / 2} ${phoneHeight / 2})`}>
       <rect width={phoneWidth} height={phoneHeight} rx="43" fill="#07121e" stroke={url('edge')} strokeWidth="3" filter={url('shadow')}/>
       <g clipPath={url('screen')}>
         <rect x="12" y="12" width={screenWidth} height={screenHeight} fill="#192f3e"/>
-        <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="800">{post.name}</text>
+        <text x={phoneWidth / 2} y={phoneHeight / 2} textAnchor="middle" fill="#f5fbfc" fontSize="24" fontWeight="700">{post.name}</text>
         <image href={`${asset(`${post.id}.webp`)}?colecao=2`} x="12" y="12" width={screenWidth} height={screenHeight} preserveAspectRatio="xMidYMid meet"/>
       </g>
     </g>
@@ -96,12 +104,12 @@ function Poster({ post }: { post: Post }) {
       <path d="M0 0h365" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
       <rect x="0" y="23" width="48" height="48" rx="12" fill={bg} stroke={accent} strokeWidth="2"/>
       <svg x="12" y="35" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{glyphs[post.icon]}</svg>
-      <text x="64" y="55" fill={accent} fontSize="24" fontWeight="700">{post.feature}</text>
+      <text x="64" y="55" fill={accent} fontSize="26" fontWeight="600">{post.feature}</text>
     </g>
     <path d="M70 1209h940" stroke={accent} strokeOpacity=".4" strokeWidth="2"/>
     <svg x="69" y="1242" width="39" height="39" viewBox="0 0 24 24" fill="none" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{glyphs.play}</svg>
-    <text x="125" y="1272" fontSize="31" fontWeight="800" fill="white">Baixe na Play Store</text>
-    <text x="1012" y="1272" textAnchor="end" fontSize="27" fontWeight="700" fill={accent}>Grátis para Android</text>
+    <text x="125" y="1272" fontSize="31" fontWeight="600" fill="white">Baixe na Play Store</text>
+    <text x="1012" y="1272" textAnchor="end" fontSize="27" fontWeight="500" fill={accent}>Grátis para Android</text>
   </svg>
 }
 
@@ -167,19 +175,20 @@ async function makePng(post: Post, quality: PngQuality) {
   svg.removeAttribute('class')
   svg.setAttribute('width', String(exportWidth))
   svg.setAttribute('height', String(exportHeight))
-  const [font] = await Promise.all([
-    embed(asset('manrope.woff2')),
+  const [fontRules] = await Promise.all([
+    Promise.all(posterFonts.map(async ({ family, file, style, weight }) => {
+      const data = await embed(asset(file))
+      return `@font-face{font-family:'${family}';src:url(${data}) format('woff2');font-style:${style};font-weight:${weight};}`
+    })),
     ...Array.from(svg.querySelectorAll('image')).map(async image => {
       const source = image.getAttribute('href')
       if (!source) throw new Error('Captura não encontrada')
       image.setAttribute('href', await embed(source))
     }),
   ])
-  if (font) {
-    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
-    style.textContent = `@font-face{font-family:Manrope;src:url(${font}) format('woff2');font-weight:400 800;}`
-    svg.prepend(style)
-  }
+  const style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+  style.textContent = fontRules.join('\n')
+  svg.prepend(style)
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' }))
   try {
     const image = new Image()
