@@ -87,7 +87,7 @@ export default function Landing() {
             </div>
             <p className="mt-4 text-sm leading-6 text-campaign-copy">Grátis para Android. O app não movimenta dinheiro.</p>
           </div>
-          <figure className="flex w-full flex-col items-center rounded-[1.6rem] bg-[#ecf5fa] px-5 pt-6 pb-4">
+          <figure className="flex w-full flex-col items-center px-5 pt-6 pb-4">
             <Phone/>
             <figcaption className="mt-3 text-center text-sm text-campaign-copy">Visão geral do app · Dados demonstrativos</figcaption>
           </figure>
