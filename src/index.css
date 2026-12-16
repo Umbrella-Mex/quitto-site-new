@@ -1,9 +1,31 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Manrope';
+  src: url('/campanha/manrope.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Manrope', Arial, sans-serif;
+  --color-studio: #0a1118;
+  --color-mint: #50e9aa;
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #0a1118;
+    color: #f4f8f8;
+  }
+
+  button:enabled {
+    cursor: pointer;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
