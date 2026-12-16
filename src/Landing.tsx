@@ -2,8 +2,8 @@ import { useState } from 'react'
 
 const base = import.meta.env.BASE_URL
 const play = 'https://play.google.com/store/apps/details?id=com.quitto.pay'
-const policy = 'https://quittopay.com.br/privacy-policy.html'
-const terms = 'https://quittopay.com.br/terms.html'
+const policy = `${base}privacy-policy.html`
+const terms = `${base}terms.html`
 const instagram = 'https://www.instagram.com/quittopay'
 const wrap = 'mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-12'
 const glyph = {
@@ -24,7 +24,7 @@ function Icon({ name, size = 20 }: { name: keyof typeof glyph; size?: number }) 
 
 function Logo() {
   return <a href={base} aria-label="QuittoPay, início" className="inline-flex min-h-11 shrink-0 items-center rounded-lg">
-    <img src={`${base}site/marca-transparente.webp`} width="39" height="39" alt="" className="size-[39px] object-contain"/>
+    <img src={`${base}site/marca-transparente.webp?v=oficial`} width="39" height="39" alt="" className="size-[39px] object-contain"/>
     <span className="-ml-0.5 font-sans text-[23px] leading-none font-extrabold tracking-[-.065em]">uitto<span className="text-[#87eadd]">Pay</span></span>
   </a>
 }
