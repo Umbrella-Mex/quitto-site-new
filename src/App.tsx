@@ -3,11 +3,11 @@ import { useEffect, useId, useRef, useState } from 'react'
 const asset = (name: string) => `${import.meta.env.BASE_URL}campanha/${name}`
 
 const posts = [
-  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas contas,', 'no lugar', 'certo.'], description: 'Contas, gastos, metas e listas em um só app.', lines: ['Contas, gastos, metas', 'e listas em um só app.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', chip: 'Contas, gastos e metas', icon: 'grid', angle: -3 },
-  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Seu mês,', 'sob', 'controle.'], description: 'Saiba o que entra, o que sai e quanto sobra.', lines: ['Saiba o que entra, o que', 'sai e quanto sobra.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', chip: 'Saldo do mês', icon: 'wallet', angle: 3 },
-  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre', 'à vista.'], description: 'Veja o que já foi pago e o que ainda está pendente.', lines: ['Veja o que já foi pago', 'e o que ainda está pendente.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', chip: 'Vencimentos à vista', icon: 'check', angle: -3 },
-  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde', 'vai seu', 'dinheiro?'], description: 'Compare renda e gastos e entenda seus hábitos.', lines: ['Compare renda e gastos', 'e entenda seus hábitos.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', chip: 'Renda × gastos', icon: 'chart', angle: 3 },
-  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Você fala.', 'O app', 'registra.'], description: 'Registre gastos e consulte contas com a sua voz.', lines: ['Registre gastos e consulte', 'contas com a sua voz.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', chip: 'Comandos em português', icon: 'mic', angle: -3 },
+  { id: 'inicio', name: 'Visão geral', label: 'FINANÇAS PESSOAIS', title: ['Suas contas,', 'no lugar', 'certo.'], description: 'Contas, gastos, metas e listas em um só app.', lines: ['Contas, gastos, metas', 'e listas em um só app.'], accent: '#52f3ad', bg: '#062d2b', glow: '#087a57', chip: 'Contas, gastos e metas', icon: 'grid' },
+  { id: 'orcamento', name: 'Orçamento', label: 'ORÇAMENTO', title: ['Seu mês,', 'sob', 'controle.'], description: 'Saiba o que entra, o que sai e quanto sobra.', lines: ['Saiba o que entra, o que', 'sai e quanto sobra.'], accent: '#5ceafb', bg: '#0b2448', glow: '#146491', chip: 'Saldo do mês', icon: 'wallet' },
+  { id: 'contas', name: 'Contas', label: 'CONTAS', title: ['Vencimentos', 'sempre', 'à vista.'], description: 'Veja o que já foi pago e o que ainda está pendente.', lines: ['Veja o que já foi pago', 'e o que ainda está pendente.'], accent: '#a4f5a0', bg: '#123525', glow: '#417c3e', chip: 'Vencimentos à vista', icon: 'check' },
+  { id: 'graficos', name: 'Gráficos', label: 'GRÁFICOS', title: ['Para onde', 'vai seu', 'dinheiro?'], description: 'Compare renda e gastos e entenda seus hábitos.', lines: ['Compare renda e gastos', 'e entenda seus hábitos.'], accent: '#6de5ff', bg: '#132743', glow: '#305c95', chip: 'Renda × gastos', icon: 'chart' },
+  { id: 'voz', name: 'Assistente de voz', label: 'ASSISTENTE DE VOZ', title: ['Você fala.', 'O app', 'registra.'], description: 'Registre gastos e consulte contas com a sua voz.', lines: ['Registre gastos e consulte', 'contas com a sua voz.'], accent: '#66f2ce', bg: '#092f37', glow: '#087c80', chip: 'Comandos em português', icon: 'mic' },
 ] as const
 
 type Post = (typeof posts)[number]
@@ -74,7 +74,7 @@ function Poster({ post, index }: { post: Post; index: number }) {
       {post.title.map((line, lineIndex) => <text key={line} x="64" y={419 + lineIndex * 86} fontSize="75" fontWeight="800" letterSpacing="-4" fill={lineIndex === 0 ? 'white' : accent}>{line}</text>)}
       <text x="70" y="668" fontSize="29" fontWeight="600" fill="#e6f5f4">{post.lines[0]}<tspan x="70" dy="37">{post.lines[1]}</tspan></text>
       <rect y="1080" width={width} height="270" fill={url('fade')}/>
-      <g transform={`translate(522 218) scale(.8) rotate(${post.angle} 306 577)`}>
+      <g transform="translate(522 218) scale(.8) rotate(-3 306 577)">
         <rect x="18" y="24" width="620" height="1154" rx="78" fill="#03101c" opacity=".42"/>
         <rect width="613" height="1154" rx="73" fill="#07121e" stroke={url('edge')} strokeWidth="4"/>
         <rect x="17" y="17" width="579" height="1120" rx="56" fill="#172c3b"/>
