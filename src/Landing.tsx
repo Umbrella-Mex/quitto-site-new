@@ -25,7 +25,7 @@ function Icon({ name, size = 20 }: { name: keyof typeof glyph; size?: number }) 
 function Logo() {
   const [failed, setFailed] = useState(false)
   return <a href={base} aria-label="QuittoPay, início" className="inline-flex min-h-11 shrink-0 items-center rounded-lg">
-    {!failed && <img src={`${base}site/marca-transparente.webp?v=oficial`} width="39" height="39" alt="" className="size-8 object-contain sm:size-[39px]" onError={() => setFailed(true)}/>}
+    {!failed && <img src={`${base}site/icon-glyph.png`} width="39" height="39" alt="" className="size-8 object-contain sm:size-[39px]" onError={() => setFailed(true)}/>}
     <span className="-ml-0.5 font-sans text-xl leading-none font-extrabold tracking-[-.065em] sm:text-[23px]">{failed ? 'Quitto' : 'uitto'}<span className="text-[#87eadd]">Pay</span></span>
   </a>
 }
