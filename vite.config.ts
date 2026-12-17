@@ -12,8 +12,13 @@ export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
 
+  // GitHub Pages serves quittopay.com.br at the root, not at the repository path.
+  const onCustomDomain = process.env.GITHUB_ACTIONS === 'true'
+    && process.env.GITHUB_REPOSITORY?.toLowerCase() === 'umbrella-mex/quitto-site-new'
+  const publicUrl = onCustomDomain ? undefined : process.env.FIGMA_PUBLIC_URL
+
   return {
-    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
+    base: publicUrl ? `${publicUrl}/` : '/',
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
