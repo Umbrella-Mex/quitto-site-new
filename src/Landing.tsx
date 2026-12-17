@@ -23,14 +23,15 @@ function Icon({ name, size = 20 }: { name: keyof typeof glyph; size?: number }) 
 }
 
 function Logo() {
+  const [failed, setFailed] = useState(false)
   return <a href={base} aria-label="QuittoPay, início" className="inline-flex min-h-11 shrink-0 items-center rounded-lg">
-    <img src={`${base}site/marca-transparente.webp?v=oficial`} width="39" height="39" alt="" className="size-[39px] object-contain"/>
-    <span className="-ml-0.5 font-sans text-[23px] leading-none font-extrabold tracking-[-.065em]">uitto<span className="text-[#87eadd]">Pay</span></span>
+    {!failed && <img src={`${base}site/marca-transparente.webp?v=oficial`} width="39" height="39" alt="" className="size-8 object-contain sm:size-[39px]" onError={() => setFailed(true)}/>}
+    <span className="-ml-0.5 font-sans text-xl leading-none font-extrabold tracking-[-.065em] sm:text-[23px]">{failed ? 'Quitto' : 'uitto'}<span className="text-[#87eadd]">Pay</span></span>
   </a>
 }
 
 function PlayLink() {
-  return <a href={play} className="inline-flex min-h-[56px] items-center gap-3 rounded-xl border border-[#55718b] bg-[#0a1725] px-4 py-2.5 text-white transition-colors hover:bg-[#21405a]">
+  return <a href={play} className="inline-flex min-h-[56px] w-full items-center justify-center gap-3 min-[400px]:w-auto rounded-xl border border-[#55718b] bg-[#0a1725] px-4 py-2.5 text-white transition-colors hover:bg-[#21405a]">
     <svg aria-hidden="true" width="27" height="28" viewBox="0 0 24 24">
       <path fill="#4fc3f7" d="M3.4 2.2C3.1 2.5 3 2.9 3 3.4v17.2c0 .5.1.9.4 1.2L13.6 12 3.4 2.2Z"/>
       <path fill="#32d781" d="M3.4 2.2c.4-.4 1.1-.5 1.8-.1l11.9 6.7-3.5 3.2L3.4 2.2Z"/>
@@ -44,7 +45,7 @@ function PlayLink() {
 function DownloadQr() {
   const [failed, setFailed] = useState(false)
   if (failed) return null
-  return <figure className="hidden items-center gap-3 border-l border-[#3e5670] pl-5 sm:flex">
+  return <figure className="hidden items-center gap-3 border-l border-[#3e5670] pl-5 md:flex">
     <a href={play} aria-label="Abrir QuittoPay no Google Play" className="grid shrink-0 place-items-center rounded-lg border border-[#dce6ed] bg-white p-1"><img src={`${base}site/google-play-qr.svg`} alt="" width="88" height="88" onError={() => setFailed(true)} className="size-[88px]"/></a>
     <figcaption className="max-w-[100px] text-sm leading-5 text-[#c3d1df]">Escaneie com a câmera do celular</figcaption>
   </figure>
@@ -72,9 +73,10 @@ export default function Landing() {
   return <div id="inicio" className="min-h-screen bg-[#101f30] font-campaign text-[#f2f7fc]">
     <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:rounded-lg focus:bg-white focus:p-3 focus:text-[#10243a]">Ir para o conteúdo</a>
     <header className="relative z-10 border-b border-[#2d4359] bg-[#0e1c2c]">
-      <div className={`${wrap} flex min-h-[72px] flex-wrap items-center justify-between gap-x-3 gap-y-0 py-2 sm:py-3`}>
-        <Logo/>
-        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 text-sm font-semibold text-[#c3d1df] sm:gap-x-7">
+      <div className={`${wrap} grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 pt-2 sm:flex sm:min-h-[72px] sm:justify-between sm:gap-6 sm:py-3`}>
+        <div><Logo/></div>
+        <a href={play} className="col-start-2 row-start-1 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-lg border border-[#6d8c9c] sm:ml-auto px-3 text-sm font-semibold text-[#d8e7ef] hover:bg-[#21405a]" aria-label="Baixar QuittoPay no Google Play">Baixar app</a>
+        <nav aria-label="Navegação principal" className="col-span-2 col-start-1 row-start-2 flex flex-wrap items-center gap-x-5 border-t border-[#2d4359] text-sm font-semibold text-[#c3d1df] sm:gap-x-6 sm:border-0">
           <a href="#recursos" className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Recursos</a>
           <a href="#privacidade" className="inline-flex min-h-11 items-center rounded-md hover:text-[#87eadd]">Privacidade</a>
         </nav>
@@ -83,10 +85,10 @@ export default function Landing() {
 
     <main id="conteudo">
       <section aria-labelledby="hero-title" className="bg-[radial-gradient(ellipse_at_76%_50%,#25425a,#101f30_68%)]">
-        <div className={`${wrap} grid items-center gap-8 pt-11 pb-9 md:grid-cols-[1.1fr_.9fr] md:gap-8 md:py-12 lg:gap-16`}>
+        <div className={`${wrap} grid items-center gap-6 pt-8 pb-7 sm:pt-11 md:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] md:gap-8 md:py-12 lg:gap-16`}>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[#87eadd]">Controle financeiro para Android</p>
-            <h1 id="hero-title" className="mt-4 max-w-[590px] font-sans text-[clamp(2.4rem,5.3vw,4.65rem)] leading-[1.05] font-extrabold tracking-[-.065em]">Suas contas <em className="block font-editorial font-[560] tracking-[-.055em] text-[#87eadd]">em ordem.</em></h1>
+            <h1 id="hero-title" className="mt-4 max-w-[590px] font-sans text-[clamp(2rem,6vw,4.65rem)] leading-[1.05] font-extrabold tracking-[-.065em]">Suas contas <em className="block font-editorial font-[560] tracking-[-.055em] text-[#87eadd]">em ordem.</em></h1>
             <p className="mt-5 max-w-[460px] text-base leading-7 text-[#d4dfeb] sm:text-lg sm:leading-8">Organize contas e faturas, acompanhe seus gastos e receba lembretes antes do vencimento. Tudo sem planilha do Excel.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <PlayLink/>
@@ -94,7 +96,7 @@ export default function Landing() {
             </div>
             <p className="mt-4 text-sm leading-6 text-[#c3d1df]">Grátis para Android · Acesso com sua conta Google</p>
           </div>
-          <div className="flex w-full flex-col items-center px-5 pt-6 pb-4">
+          <div className="flex min-w-0 flex-col items-center pb-2 md:px-5 md:pt-6 md:pb-4">
             <Phone/>
           </div>
         </div>
@@ -126,7 +128,7 @@ export default function Landing() {
     </main>
 
     <footer className="border-t border-[#2d4359] bg-[#0e1c2c]">
-      <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5`}>
+      <div className={`${wrap} flex flex-col items-start gap-2 py-5 md:flex-row md:items-center md:justify-between md:gap-6`}>
         <Logo/>
         <nav aria-label="Links do rodapé" className="flex flex-wrap gap-x-5 text-sm font-semibold text-[#c3d1df]">
           <a href={instagram} aria-label="Instagram do QuittoPay, @quittopay" className="inline-flex min-h-11 items-center gap-2 rounded-md hover:text-[#87eadd]">
